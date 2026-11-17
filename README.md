@@ -6,4 +6,3 @@ A security class project about Phishing emails. including how to make them, how 
 - [Don't take the bait: Recognize and avoid phishing attacks - ITSAP.00.101](https://www.cyber.gc.ca/en/guidance/dont-take-bait-recognize-and-avoid-phishing-attacks)
 - [Spotting malicious email messages (ITSAP.00.100)](https://www.cyber.gc.ca/en/guidance/spotting-malicious-email-messages-itsap00100)
 - [How to protect against phishing attacks](https://learn.microsoft.com/en-us/defender-endpoint/malware/phishing)
-- 
