@@ -29,7 +29,7 @@ function TopBar({ currentPage }) {
 }
 
 function PageContent({ page }) {
-  // Add each page's content here as the project develops.
+  // HEre will be pages content
   return (
     <section className="content-panel" aria-labelledby="page-title">
       <h1 id="page-title" className="visually-hidden">{page.title}</h1>
