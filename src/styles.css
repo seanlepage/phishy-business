@@ -64,6 +64,246 @@ main.fight-main {
   background: var(--cream);
 }
 
+.generator {
+  color: #174e50;
+}
+
+.generator-heading {
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+
+.generator-heading h1 {
+  margin: 8px 0 12px;
+  color: #075d5f;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.2;
+}
+
+.generator-heading p,
+.section-heading p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.generator-heading .eyebrow {
+  color: #167c7d;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.generator-heading .exercise-note {
+  margin-top: 16px;
+  color: #5f665c;
+  font-size: 13px;
+}
+
+.generator-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.section-heading h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.section-heading p {
+  color: #597474;
+  font-size: 13px;
+}
+
+.step-number {
+  display: grid;
+  flex: 0 0 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #d7eae4;
+  color: #076666;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.form-fields {
+  display: grid;
+  gap: 16px;
+}
+
+.form-fields label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.form-fields input,
+.form-fields select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #b7cfca;
+  border-radius: 6px;
+  background: #fffefa;
+  color: #174e50;
+  font: inherit;
+  font-weight: normal;
+}
+
+.form-fields input:focus-visible,
+.form-fields select:focus-visible,
+button:focus-visible {
+  outline: 3px solid #076666;
+  outline-offset: 3px;
+}
+
+.field-hint {
+  margin: 0;
+  color: #597474;
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+.preview-notice {
+  margin: 0 0 12px;
+  color: #5f665c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid #076666;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary-button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 24px;
+  background: #076666;
+  color: white;
+}
+
+.primary-button:hover { background: #044d4d; }
+
+.primary-button:disabled {
+  background: #8ca9a5;
+  border-color: #8ca9a5;
+  cursor: not-allowed;
+}
+
+.compose-section {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid #d5e0d9;
+}
+
+.compose-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.compose-hint { margin-top: 16px; }
+.compose-form .preview-notice { margin: 16px 0 0; }
+.compose-button { width: min(100%, 300px); }
+
+.secondary-button {
+  margin-top: 16px;
+  background: transparent;
+  color: #076666;
+}
+
+.secondary-button:hover { background: #e2efea; }
+
+.empty-preview,
+.email-preview {
+  min-height: 300px;
+  border: 1px solid #d5e0d9;
+  border-radius: 8px;
+  background: #fffefa;
+}
+
+.empty-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  text-align: center;
+}
+
+.mail-icon {
+  color: #21a0a0;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.empty-preview h3 {
+  margin: 16px 0 8px;
+  font-size: 16px;
+}
+
+.empty-preview p {
+  max-width: 270px;
+  margin: 0;
+  color: #597474;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.email-preview {
+  overflow-wrap: anywhere;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.email-subject {
+  margin: 0;
+  padding: 16px 20px;
+  border-bottom: 1px solid #d5e0d9;
+}
+
+.email-body { padding: 8px 20px 16px; }
+.email-body p { margin: 16px 0; }
+.email-body em { color: #597474; }
+
+.copy-message {
+  margin: 8px 0 0;
+  color: #597474;
+  font-size: 13px;
+}
+
+.copy-message:empty { display: none; }
+
+.tip {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border-left: 3px solid #21a0a0;
+  background: #e6f0e9;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.tip p { margin: 4px 0 0; }
+
 .fight-hero {
   min-height: calc(100vh - var(--bar-height));
   display: grid;
@@ -206,5 +446,7 @@ main.fight-main {
 
   .top-bar a { font-size: 20px; }
   main { padding: 24px 16px; }
+  .generator-layout { grid-template-columns: 1fr; }
+  .compose-fields { grid-template-columns: 1fr; }
   .fight-sections { padding: 24px 16px 40px; }
 }
