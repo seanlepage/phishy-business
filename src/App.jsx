@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import EmailGenerator from './EmailGenerator.jsx';
 
 const pages = [
   { id: 'generate-email', title: 'Generate Email' },
@@ -29,7 +30,10 @@ function TopBar({ currentPage }) {
 }
 
 function PageContent({ page }) {
-  // HEre will be pages content
+  if (page.id === 'generate-email') {
+    return <EmailGenerator />;
+  }
+
   return (
     <section className="content-panel" aria-labelledby="page-title">
       <h1 id="page-title" className="visually-hidden">{page.title}</h1>
