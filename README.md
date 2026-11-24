@@ -12,6 +12,15 @@ npm run dev
 
 Open the local URL printed by Vite.
 
+### Email Generator
+
+On the Generate Email page, choose an account alert, delivery problem, reward offer,
+or course request. Fill in the scenario details and select **Generate email** to create
+a formatted training message. Drafts are retained when switching templates; generate
+again after editing to update the preview. You can copy the preview as rich text in
+supported browsers; otherwise, use the plain-text copy or select the preview manually.
+Use generated messages only in classroom simulations with participants' permission.
+
 ### Production Build
 
 ```sh
