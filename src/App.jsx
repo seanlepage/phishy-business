@@ -41,7 +41,7 @@ const templates = [
       { name: 'deadline', label: 'Urgent deadline', value: 'the end of the day' },
       { name: 'sender', label: 'Sender name', value: 'The Campus IT Team' },
     ],
-    subject: (fields) => <>Action required: {fields.organization} account notice</>,
+    subject: (fields) => `Action required: ${fields.organization} account notice`,
     body: (fields) => (
       <>
         <p>Hello {fields.recipient},</p>
@@ -65,7 +65,7 @@ const templates = [
       { name: 'deadline', label: 'Urgent deadline', value: 'tomorrow' },
       { name: 'sender', label: 'Sender name', value: 'Delivery Support' },
     ],
-    subject: (fields) => <>Delivery update from {fields.organization}</>,
+    subject: (fields) => `Delivery update from ${fields.organization}`,
     body: (fields) => (
       <>
         <p>Hi {fields.recipient},</p>
@@ -88,7 +88,7 @@ const templates = [
       { name: 'deadline', label: 'Urgent deadline', value: 'Friday' },
       { name: 'sender', label: 'Sender name', value: 'The Rewards Team' },
     ],
-    subject: (fields) => <>A reward from {fields.organization} awaits</>,
+    subject: (fields) => `A reward from ${fields.organization} awaits`,
     body: (fields) => (
       <>
         <p>Congratulations, {fields.recipient}!</p>
@@ -110,7 +110,7 @@ const templates = [
       { name: 'task', label: 'Supposed task', value: 'review the updated course material', hint: 'Start with a verb, such as “review”.' },
       { name: 'deadline', label: 'Urgent deadline', value: 'the next class' },
     ],
-    subject: (fields) => <>A quick request about {fields.course}</>,
+    subject: (fields) => `A quick request about ${fields.course}`,
     body: (fields) => (
       <>
         <p>Dear {fields.recipient},</p>
@@ -135,6 +135,9 @@ function EmailGenerator() {
   const [drafts, setDrafts] = useState(initialDrafts);
   const [email, setEmail] = useState(null);
   const [copyMessage, setCopyMessage] = useState('');
+  const [emailService, setEmailService] = useState('default');
+  const [recipientAddress, setRecipientAddress] = useState('');
+  const [composeMessage, setComposeMessage] = useState('');
   const previewRef = useRef(null);
   const template = templates.find((item) => item.id === templateId);
   const fields = drafts[templateId];
@@ -154,6 +157,7 @@ function EmailGenerator() {
     setTemplateId(event.target.value);
     setEmail(null);
     setCopyMessage('');
+    setComposeMessage('');
   }
 
   function generateEmail(event) {
@@ -163,6 +167,47 @@ function EmailGenerator() {
       fields: Object.fromEntries(Object.entries(fields).map(([name, value]) => [name, value.trim()])),
     });
     setCopyMessage('');
+    setComposeMessage('');
+  }
+
+  function openDraft(event) {
+    event.preventDefault();
+    const body = previewRef.current?.querySelector('.email-body')?.innerText;
+    if (!email || hasChanges || !body) {
+      setComposeMessage('Generate the current email before opening a draft.');
+      return;
+    }
+
+    const subject = email.template.subject(email.fields);
+    const recipient = recipientAddress.trim();
+    if (emailService === 'default') {
+      const address = encodeURIComponent(recipient).replace('%40', '@');
+      const url = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = url;
+      return;
+    }
+
+    const url = emailService === 'gmail'
+      ? new URL('https://mail.google.com/mail/')
+      : new URL('https://outlook.live.com/mail/0/deeplink/compose');
+    if (emailService === 'gmail') {
+      url.searchParams.set('view', 'cm');
+      url.searchParams.set('fs', '1');
+      url.searchParams.set('su', subject);
+    } else {
+      url.searchParams.set('subject', subject);
+    }
+    url.searchParams.set('to', recipient);
+    url.searchParams.set('body', body);
+
+    const draftWindow = window.open('', '_blank');
+    if (!draftWindow) {
+      setComposeMessage('The draft window was blocked. Allow pop-ups and try again.');
+      return;
+    }
+    draftWindow.opener = null;
+    draftWindow.location.href = url.toString();
+    setComposeMessage('');
   }
 
   async function copyEmail() {
@@ -273,6 +318,46 @@ function EmailGenerator() {
           </div>
         </section>
       </div>
+      <section className="compose-section" aria-labelledby="compose-title">
+        <div className="section-heading">
+          <span className="step-number">03</span>
+          <div>
+            <h2 id="compose-title">Open an email draft</h2>
+            <p>Choose an email service to open the generated message as a draft. Nothing is sent automatically.</p>
+          </div>
+        </div>
+        <form className="compose-form" onSubmit={openDraft}>
+          <div className="form-fields compose-fields">
+            <label>
+              Email service
+              <select value={emailService} onChange={(event) => setEmailService(event.target.value)}>
+                <option value="default">Default email app</option>
+                <option value="gmail">Gmail</option>
+                <option value="outlook">Outlook.com</option>
+              </select>
+            </label>
+            <label>
+              Recipient email address (optional)
+              <input
+                type="email"
+                value={recipientAddress}
+                onChange={(event) => setRecipientAddress(event.target.value)}
+                placeholder="name@example.com"
+              />
+            </label>
+          </div>
+          <p className="field-hint compose-hint">
+            Drafts open as plain text. To keep the formatting, copy the preview and paste it into your email.
+            Only send simulations to participants who have agreed to receive them.
+          </p>
+          {!email && <p className="preview-notice">Generate an email before opening a draft.</p>}
+          {hasChanges && <p className="preview-notice">Generate again to include your latest changes.</p>}
+          <button className="primary-button compose-button" type="submit" disabled={!email || hasChanges}>
+            Open draft <span aria-hidden="true">→</span>
+          </button>
+          <p className="copy-message" role="status">{composeMessage}</p>
+        </form>
+      </section>
     </section>
   );
 }

@@ -200,6 +200,26 @@ button:focus-visible {
 
 .primary-button:hover { background: #044d4d; }
 
+.primary-button:disabled {
+  background: #8ca9a5;
+  border-color: #8ca9a5;
+  cursor: not-allowed;
+}
+
+.compose-section {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid #d5e0d9;
+}
+
+.compose-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.compose-hint { margin-top: 16px; }
+.compose-form .preview-notice { margin: 16px 0 0; }
+.compose-button { width: min(100%, 300px); }
+
 .secondary-button {
   margin-top: 16px;
   background: transparent;
@@ -316,4 +336,5 @@ button:focus-visible {
   .top-bar a { font-size: 20px; }
   main { padding: 24px 16px; }
   .generator-layout { grid-template-columns: 1fr; }
+  .compose-fields { grid-template-columns: 1fr; }
 }

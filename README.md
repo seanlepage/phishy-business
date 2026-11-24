@@ -21,6 +21,11 @@ again after editing to update the preview. You can copy the preview as rich text
 supported browsers; otherwise, use the plain-text copy or select the preview manually.
 Use generated messages only in classroom simulations with participants' permission.
 
+After generating a message, choose **Default email app**, **Gmail**, or
+**Outlook.com** and optionally enter a recipient address to open a prefilled draft.
+The draft opens as plain text; paste the copied preview if you want its formatting.
+No email is sent automatically.
+
 ### Production Build
 
 ```sh
