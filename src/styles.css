@@ -52,6 +52,10 @@ main {
   padding: clamp(24px, 2.2917vw, 44px) 24px;
 }
 
+main.fight-main {
+  padding: 0;
+}
+
 .content-panel {
   width: min(100%, 1177px);
   min-height: 70.93vh;
@@ -300,6 +304,107 @@ button:focus-visible {
 
 .tip p { margin: 4px 0 0; }
 
+.fight-hero {
+  min-height: calc(100vh - var(--bar-height));
+  display: grid;
+  place-items: end center;
+  padding: 32px 24px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.fight-hero-overlay {
+  max-width: 820px;
+  padding: 20px 28px;
+  border-radius: 10px;
+  background: rgba(7, 52, 52, 0.82);
+  color: var(--cream);
+  text-align: center;
+}
+
+.fight-hero-overlay h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3.2vw, 42px);
+  line-height: 1.25;
+}
+
+.fight-hero-overlay p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.fight-sections {
+  display: grid;
+  gap: 32px;
+  padding: 40px 24px 64px;
+}
+
+.fight-card {
+  min-height: auto;
+  border-radius: 8px;
+  line-height: 1.65;
+}
+
+.fight-card h2 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.4vw, 30px);
+}
+
+.fight-card p {
+  margin: 0 0 16px;
+}
+
+.fight-card ul {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 10px;
+}
+
+.fight-card li ul {
+  margin-top: 8px;
+}
+
+.fight-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.placeholder-image {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  border: 2px dashed #21a0a0;
+  border-radius: 8px;
+  background: #ebe3d5;
+  color: #076666;
+  font-size: 14px;
+  text-align: center;
+}
+
+.reveal-card {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -325,6 +430,12 @@ button:focus-visible {
 
 .skip-link:focus { transform: translateY(0); }
 
+@media (max-width: 820px) {
+  .fight-split {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .top-bar nav {
     flex-wrap: wrap;
@@ -337,4 +448,5 @@ button:focus-visible {
   main { padding: 24px 16px; }
   .generator-layout { grid-template-columns: 1fr; }
   .compose-fields { grid-template-columns: 1fr; }
+  .fight-sections { padding: 24px 16px 40px; }
 }

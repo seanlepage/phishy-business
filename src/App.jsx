@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import EmailGenerator from './EmailGenerator.jsx';
+import HowToFight from './HowToFight.jsx';
 
 const pages = [
   { id: 'generate-email', title: 'Generate Email' },
@@ -32,6 +33,10 @@ function TopBar({ currentPage }) {
 function PageContent({ page }) {
   if (page.id === 'generate-email') {
     return <EmailGenerator />;
+  }
+
+  if (page.id === 'how-to-fight') {
+    return <HowToFight />;
   }
 
   return (
@@ -71,7 +76,11 @@ export default function App() {
         Skip to content
       </a>
       <TopBar currentPage={currentPage} />
-      <main id="main-content" tabIndex={-1}>
+      <main
+        id="main-content"
+        className={currentPage.id === 'how-to-fight' ? 'fight-main' : undefined}
+        tabIndex={-1}
+      >
         <PageContent key={currentPage.id} page={currentPage} />
       </main>
     </>
