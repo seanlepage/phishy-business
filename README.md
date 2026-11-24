@@ -1,6 +1,24 @@
 # Phishing Attacks
 A security class project about Phishing emails. including how to make them, how to protect yourself from them and a website to create phishing emails.
 
+## Run Locally
+
+Requires Node.js 22.12 or newer (Node 24 LTS recommended).
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite.
+
+### Production Build
+
+```sh
+npm run build
+npm run preview
+```
+
 ## Recources
 - [Email security best practices (ITSM.60.002)](https://www.cyber.gc.ca/en/guidance/email-security-best-practices-itsm60002)
 - [Don't take the bait: Recognize and avoid phishing attacks - ITSAP.00.101](https://www.cyber.gc.ca/en/guidance/dont-take-bait-recognize-and-avoid-phishing-attacks)
