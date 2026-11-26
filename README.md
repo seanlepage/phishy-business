@@ -1,4 +1,4 @@
-# Phishing Attacks
+# Phishy Buisness
 A security class project about Phishing emails. including how to make them, how to protect yourself from them and a website to create phishing emails.
 
 ## Run Locally
@@ -11,6 +11,13 @@ npm run dev
 ```
 
 Open the local URL printed by Vite.
+
+The home page introduces phishing awareness and links to the email builder,
+the protection guide, and the upcoming About Phishing section. Existing page
+links can also be opened directly.
+
+The opening fishing animation can be skipped with **Skip intro** or Escape. It is
+automatically omitted when the device requests reduced motion.
 
 ### Email Generator
 
