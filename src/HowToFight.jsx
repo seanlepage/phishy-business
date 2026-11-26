@@ -390,47 +390,102 @@ export default function HowToFight() {
     });
   }
 
-  function handleFish1Click() {
-    if (fish1Phase !== 'alive') return;
-    const nextHits = Math.min(fish1Hits + 1, FIRST_FISH_MAX_HP);
-    setFish1Hits(nextHits);
+  function damageFish1(amount = 1) {
+    setFish1Hits((prev) => Math.min(prev + amount, FIRST_FISH_MAX_HP));
     setFish1PopupKey((prev) => prev + 1);
     setFish1HitFlash(true);
     window.setTimeout(() => setFish1HitFlash(false), 300);
+  }
 
-    if (nextHits >= FIRST_FISH_MAX_HP) {
+  function damageFish2(amount = 1) {
+    setFish2Hits((prev) => Math.min(prev + amount, SECOND_FISH_MAX_HP));
+    setFish2PopupKey((prev) => prev + 1);
+    setFish2HitFlash(true);
+    window.setTimeout(() => setFish2HitFlash(false), 300);
+  }
+
+  // Transition to dying when HP hits 0 (whether from auto-fight or user clicks)
+  useEffect(() => {
+    if (fish1Phase === 'alive' && fish1Hits >= FIRST_FISH_MAX_HP) {
       setFish1Phase('dying');
-      // At peak of foreground blast, pan camera to the reveal spot & erupt text out of the blast
-      window.setTimeout(() => {
-        setShowOrgFromBlast(true);
-        followCameraTo(orgSectionRef);
-      }, 560);
-      window.setTimeout(() => {
-        setFish1Phase('dead');
-      }, 1100);
     }
+  }, [fish1Hits, fish1Phase]);
+
+  useEffect(() => {
+    if (fish2Phase === 'alive' && fish2Hits >= SECOND_FISH_MAX_HP) {
+      setFish2Phase('dying');
+    }
+  }, [fish2Hits, fish2Phase]);
+
+  // Run Fish 1 foreground death blast & camera-follow text drop while in 'dying' phase
+  useEffect(() => {
+    if (fish1Phase !== 'dying') return undefined;
+    const revealTimer = window.setTimeout(() => {
+      setShowOrgFromBlast(true);
+      followCameraTo(orgSectionRef);
+    }, 560);
+    const deadTimer = window.setTimeout(() => {
+      setFish1Phase('dead');
+    }, 1100);
+    return () => {
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(deadTimer);
+    };
+  }, [fish1Phase]);
+
+  // Run Fish 2 foreground death blast & camera-follow text drop while in 'dying' phase
+  useEffect(() => {
+    if (fish2Phase !== 'dying') return undefined;
+    const revealTimer = window.setTimeout(() => {
+      setShowEmployeeFromBlast(true);
+      followCameraTo(employeeSectionRef);
+    }, 560);
+    const deadTimer = window.setTimeout(() => {
+      setFish2Phase('dead');
+    }, 1100);
+    return () => {
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(deadTimer);
+    };
+  }, [fish2Phase]);
+
+  // Auto-fight: while fighting, both fishes lose HP on their own and eventually die & drop text
+  useEffect(() => {
+    if (!hasSlightlyScrolled) return undefined;
+
+    if (isFightZone && fish1Phase === 'alive' && fish2Phase === 'alive') {
+      let tick = 0;
+      const fightInterval = window.setInterval(() => {
+        tick += 1;
+        // Trade blows so both visibly take damage and Fish 1 naturally drops first
+        if (tick % 3 === 0) {
+          damageFish2(1);
+        } else {
+          damageFish1(1);
+        }
+      }, 1200);
+      return () => window.clearInterval(fightInterval);
+    }
+
+    // After Fish 1 dies and Fish 2 flees, she continues losing HP from battle wounds until she drops the remaining text
+    if (isFish2Fleeing) {
+      const fleeInterval = window.setInterval(() => {
+        damageFish2(1);
+      }, 1750);
+      return () => window.clearInterval(fleeInterval);
+    }
+
+    return undefined;
+  }, [hasSlightlyScrolled, isFightZone, isFish2Fleeing, fish1Phase, fish2Phase]);
+
+  function handleFish1Click() {
+    if (fish1Phase !== 'alive') return;
+    damageFish1(1);
   }
 
   function handleFish2Click() {
     if (fish2Phase !== 'alive') return;
-    const step = isFish2Fleeing ? 2 : 1;
-    const nextHits = Math.min(fish2Hits + step, SECOND_FISH_MAX_HP);
-    setFish2Hits(nextHits);
-    setFish2PopupKey((prev) => prev + 1);
-    setFish2HitFlash(true);
-    window.setTimeout(() => setFish2HitFlash(false), 300);
-
-    if (nextHits >= SECOND_FISH_MAX_HP) {
-      setFish2Phase('dying');
-      // At peak of foreground blast, pan camera to the reveal spot & erupt text out of the blast
-      window.setTimeout(() => {
-        setShowEmployeeFromBlast(true);
-        followCameraTo(employeeSectionRef);
-      }, 560);
-      window.setTimeout(() => {
-        setFish2Phase('dead');
-      }, 1100);
-    }
+    damageFish2(isFish2Fleeing ? 2 : 1);
   }
 
   const fish1Style =
