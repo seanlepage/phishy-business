@@ -304,7 +304,505 @@ button:focus-visible {
 
 .tip p { margin: 4px 0 0; }
 
+.fight-page {
+  position: relative;
+  overflow-x: clip;
+  background: linear-gradient(180deg, #0b3c49 0%, #072836 45%, #041923 100%);
+}
+
+/* Page entry drowning / submerging animation */
+.fight-page.is-submerging .fight-hero,
+.fight-page.is-submerging .fight-sections {
+  animation: pageSinkDrown 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pageSinkDrown {
+  0% {
+    filter: blur(8px) hue-rotate(-25deg) brightness(0.65);
+    transform: translateY(-28px) scale(1.03);
+  }
+  45% {
+    filter: blur(4px) brightness(0.82);
+    transform: translateY(10px) scale(1.01) rotate(-0.4deg);
+  }
+  100% {
+    filter: blur(0) brightness(1);
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.drowning-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(19, 138, 156, 0.88) 0%,
+    rgba(6, 56, 74, 0.94) 55%,
+    rgba(2, 24, 36, 0.97) 100%
+  );
+  animation: drowningOverlayFade 2.6s ease-in-out forwards;
+}
+
+@keyframes drowningOverlayFade {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  72% {
+    opacity: 0.94;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.drowning-surface-wave {
+  position: absolute;
+  top: -18%;
+  left: -15%;
+  width: 130%;
+  height: 45%;
+  border-radius: 0 0 48% 52%;
+  background: radial-gradient(circle at 50% 20%, rgba(215, 250, 255, 0.55), rgba(33, 160, 160, 0.12));
+  animation: surfaceWaveSink 2.5s ease-out forwards;
+}
+
+@keyframes surfaceWaveSink {
+  0% {
+    transform: translateY(55vh) scaleX(1.08);
+  }
+  100% {
+    transform: translateY(-25vh) scaleX(1);
+  }
+}
+
+.drowning-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.drowning-bubble {
+  position: absolute;
+  bottom: -48px;
+  border-radius: 50%;
+  border: 2px solid rgba(226, 252, 255, 0.78);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
+  animation-name: bubbleRise;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.65);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-112vh) translateX(22px) scale(1.25);
+    opacity: 0;
+  }
+}
+
+.drowning-caption {
+  position: relative;
+  z-index: 2;
+  padding: 24px 32px;
+  border-radius: 14px;
+  border: 1px solid rgba(173, 240, 246, 0.4);
+  background: rgba(4, 34, 46, 0.78);
+  color: var(--cream);
+  text-align: center;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4);
+  animation: sinkBob 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes sinkBob {
+  from { transform: translateY(-6px); }
+  to { transform: translateY(8px); }
+}
+
+.drowning-eyebrow {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(33, 160, 160, 0.45);
+  color: #b8f5f5;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+}
+
+.drowning-caption p {
+  margin: 6px 0 14px;
+  font-size: clamp(18px, 2.5vw, 24px);
+}
+
+.drowning-skip {
+  padding: 8px 16px;
+  border: 1px solid rgba(247, 240, 229, 0.65);
+  border-radius: 999px;
+  background: rgba(33, 160, 160, 0.35);
+  color: var(--cream);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.drowning-skip:hover {
+  background: rgba(33, 160, 160, 0.65);
+}
+
+/* Interactive background fighting fishes while scrolling */
+.fish-battle-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.fish-battle-bg.is-active {
+  opacity: 1;
+}
+
+.underwater-rays {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 25%, rgba(65, 200, 215, 0.14), transparent 45%),
+    radial-gradient(circle at 85% 35%, rgba(65, 200, 215, 0.12), transparent 45%);
+  pointer-events: none;
+}
+
+.fish-arena-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: clamp(8px, 2.2vw, 38px);
+  transition: top 0.18s ease-out;
+  pointer-events: none;
+}
+
+.battle-fish-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 240px;
+  pointer-events: auto;
+}
+
+.fish-left-slot.is-clashing {
+  animation: clashLeftFish 1.15s ease-in-out infinite;
+}
+
+.fish-right-slot.is-clashing {
+  animation: clashRightFish 1.15s ease-in-out infinite;
+}
+
+@keyframes clashLeftFish {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  45% { transform: translate(26px, -8px) rotate(6deg); }
+  60% { transform: translate(12px, 5px) rotate(-4deg); }
+}
+
+@keyframes clashRightFish {
+  0%, 100% { transform: translate(0, 0) rotate(3deg); }
+  45% { transform: translate(-26px, 8px) rotate(-6deg); }
+  60% { transform: translate(-12px, -5px) rotate(4deg); }
+}
+
+.clash-sparks {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 26px;
+  opacity: 0.45;
+  pointer-events: none;
+  animation: sparkPulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes sparkPulse {
+  from { transform: translateX(-50%) scale(0.85); opacity: 0.25; }
+  to { transform: translateX(-50%) scale(1.18); opacity: 0.65; }
+}
+
+.fish-fighter-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(5, 36, 48, 0.42);
+  backdrop-filter: blur(3px);
+  color: var(--cream);
+  font: inherit;
+  cursor: crosshair;
+  user-select: none;
+  transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fish-fighter-btn:hover:not(:disabled) {
+  background: rgba(12, 68, 86, 0.68);
+  box-shadow: 0 0 20px rgba(255, 99, 71, 0.45);
+  transform: scale(1.06);
+}
+
+.fish-sprite-wrap {
+  position: relative;
+  display: block;
+  width: clamp(118px, 12.5vw, 176px);
+  transition: filter 0.2s ease, transform 0.2s ease;
+  filter:
+    sepia(calc(var(--damage-ratio, 0) * 0.85))
+    hue-rotate(calc(var(--damage-ratio, 0) * -42deg))
+    saturate(calc(1 + var(--damage-ratio, 0) * 3.2))
+    drop-shadow(0 0 calc(var(--damage-ratio, 0) * 16px) rgba(255, 25, 25, 0.88));
+}
+
+.fish-facing-left {
+  transform: scaleX(-1);
+}
+
+/* Red flash & recoil when clicked */
+.fish-fighter-btn.is-hit {
+  animation: fishTakeDamage 0.32s ease;
+  background: rgba(190, 18, 18, 0.62);
+}
+
+.fish-fighter-btn.is-hit .fish-sprite-wrap {
+  filter: brightness(1.35) sepia(1) hue-rotate(-50deg) saturate(7) drop-shadow(0 0 22px #ff1e1e);
+}
+
+@keyframes fishTakeDamage {
+  0% { transform: scale(1); }
+  25% { transform: translate(-10px, -6px) rotate(-8deg) scale(0.93); }
+  60% { transform: translate(9px, 4px) rotate(6deg) scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.betta-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fish-cracks-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #ffe5e5;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px #ff0000);
+  pointer-events: none;
+}
+
+.fish-hp-bar {
+  width: 96px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.fish-hp-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ff3b30, #ffcc00);
+  transition: width 0.2s ease;
+}
+
+.fish-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(4, 26, 36, 0.85);
+  color: #f7f0e5;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.damage-float-tag {
+  position: absolute;
+  top: -12px;
+  right: 8px;
+  z-index: 4;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ff1e1e;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  pointer-events: none;
+  animation: floatDamagePop 0.65s ease-out forwards;
+}
+
+@keyframes floatDamagePop {
+  0% {
+    opacity: 1;
+    transform: translateY(8px) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.15);
+  }
+}
+
+/* First fish shatter / break animation & message */
+.fish-break-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 230px;
+}
+
+.fish-shards-svg {
+  width: 150px;
+  height: 120px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.fish-shard {
+  fill: #ff3b1f;
+  stroke: #ffd166;
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fishShatterExplode 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fishShatterExplode {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  75% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.35);
+  }
+}
+
+.fish-event-banner {
+  display: grid;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-align: center;
+  color: #fffefa;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  animation: bannerPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.fish-broken-banner {
+  border: 2px solid #ff7b54;
+  background: rgba(112, 18, 18, 0.92);
+}
+
+.fish-dead-banner {
+  margin-top: 8px;
+  border: 2px solid #4ef0b8;
+  background: rgba(7, 78, 68, 0.94);
+}
+
+.fish-event-banner strong {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.fish-event-banner span {
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+@keyframes bannerPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Second fish swimming away when scrolling down, and dying when clicked */
+.fish-right-slot.is-swimming-away {
+  animation: runawaySwim 2.2s ease-in-out infinite alternate;
+}
+
+/* Turn her rightwards as she tries to swim away! */
+.fish-right-slot.is-swimming-away .fish-facing-left {
+  transform: scaleX(1);
+}
+
+.fish-right-slot.is-swimming-away .fish-tag {
+  background: #c92a2a;
+  color: #fff;
+}
+
+@keyframes runawaySwim {
+  0% {
+    transform: translate(-18px, -18px) rotate(-6deg);
+  }
+  50% {
+    transform: translate(12px, 24px) rotate(8deg);
+  }
+  100% {
+    transform: translate(-34px, 52px) rotate(-5deg);
+  }
+}
+
+.fish-fighter-btn.is-eliminated {
+  cursor: default;
+  background: rgba(15, 32, 42, 0.55);
+}
+
+.fish-fighter-btn.is-eliminated .fish-sprite-wrap {
+  filter: grayscale(0.88) brightness(0.85) hue-rotate(150deg);
+  animation: fishBellyUp 0.9s ease-out forwards;
+}
+
+@keyframes fishBellyUp {
+  0% {
+    transform: scaleX(-1) rotate(0deg);
+  }
+  100% {
+    transform: scaleX(-1) rotate(180deg) translateY(8px);
+    opacity: 0.72;
+  }
+}
+
 .fight-hero {
+  position: relative;
+  z-index: 3;
   min-height: calc(100vh - var(--bar-height));
   display: grid;
   place-items: end center;
@@ -335,15 +833,21 @@ button:focus-visible {
 }
 
 .fight-sections {
+  position: relative;
+  z-index: 3;
   display: grid;
   gap: 32px;
-  padding: 40px 24px 64px;
+  padding: 40px clamp(24px, 16vw, 240px) 96px;
+  pointer-events: none;
 }
 
 .fight-card {
   min-height: auto;
   border-radius: 8px;
   line-height: 1.65;
+  background: rgba(247, 240, 229, 0.94);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  pointer-events: auto;
 }
 
 .fight-card h2 {
@@ -436,6 +940,20 @@ button:focus-visible {
   }
 }
 
+@media (max-width: 1100px) {
+  .fish-sprite-wrap {
+    width: 100px;
+  }
+
+  .battle-fish-slot {
+    max-width: 155px;
+  }
+
+  .fight-sections {
+    padding-inline: 24px;
+  }
+}
+
 @media (max-width: 640px) {
   .top-bar nav {
     flex-wrap: wrap;
@@ -448,5 +966,6 @@ button:focus-visible {
   main { padding: 24px 16px; }
   .generator-layout { grid-template-columns: 1fr; }
   .compose-fields { grid-template-columns: 1fr; }
-  .fight-sections { padding: 24px 16px 40px; }
+  .fight-sections { padding: 24px 16px 140px; }
+  .fish-arena-track { top: auto !important; bottom: 12px; transform: none; }
 }
