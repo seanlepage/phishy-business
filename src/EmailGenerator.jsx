@@ -1,5 +1,16 @@
 import { useRef, useState } from 'react';
 import templates from './emailTemplates.jsx';
+import brandLogos from '../assets/brand-logos.avif';
+
+const companies = [
+  'Apple', "McDonald's", 'Starbucks', 'Instagram', 'UPS',
+  'LEGO', 'Volkswagen', 'Firefox', 'Chanel', 'Tesla',
+  'Snapchat', 'Nestlé', 'KFC', 'Unilever', 'BMW',
+  'Warner Bros.', 'Shell', 'Jordan', 'Pepsi', 'Pizza Hut',
+];
+
+const logoColumns = [-44, -132, -221, -309, -398];
+const logoRows = [-99, -184, -270, -355];
 
 const initialDrafts = Object.fromEntries(
   templates.map((template) => [
@@ -11,24 +22,44 @@ const initialDrafts = Object.fromEntries(
 export default function EmailGenerator() {
   const [templateId, setTemplateId] = useState(templates[0].id);
   const [drafts, setDrafts] = useState(initialDrafts);
+  const [selectedCompanies, setSelectedCompanies] = useState({});
   const [email, setEmail] = useState(null);
   const [copyMessage, setCopyMessage] = useState('');
   const [emailService, setEmailService] = useState('default');
   const [recipientAddress, setRecipientAddress] = useState('');
   const [composeMessage, setComposeMessage] = useState('');
+  const [generationMessage, setGenerationMessage] = useState('');
   const previewRef = useRef(null);
+  const logoSheetRef = useRef(null);
   const template = templates.find((item) => item.id === templateId);
   const fields = drafts[templateId];
-  const hasChanges = email && template.fields.some(
-    (field) => fields[field.name].trim() !== email.fields[field.name],
+  const selectedCompany = selectedCompanies[templateId] ?? '';
+  const companyIndex = companies.indexOf(selectedCompany);
+  const hasChanges = email && (
+    selectedCompany !== email.company ||
+    template.fields.some((field) => fields[field.name].trim() !== email.fields[field.name])
   );
 
   function updateField(event) {
     const { name, value } = event.target;
+    if (name === 'organization') {
+      setSelectedCompanies((previous) => ({ ...previous, [templateId]: '' }));
+    }
     setDrafts((previous) => ({
       ...previous,
       [templateId]: { ...previous[templateId], [name]: value },
     }));
+  }
+
+  function chooseCompany(event) {
+    const company = event.target.value;
+    setSelectedCompanies((previous) => ({ ...previous, [templateId]: company }));
+    if (company) {
+      setDrafts((previous) => ({
+        ...previous,
+        [templateId]: { ...previous[templateId], organization: company },
+      }));
+    }
   }
 
   function changeTemplate(event) {
@@ -36,16 +67,53 @@ export default function EmailGenerator() {
     setEmail(null);
     setCopyMessage('');
     setComposeMessage('');
+    setGenerationMessage('');
   }
 
   function generateEmail(event) {
     event.preventDefault();
+    let logo = null;
+    if (companyIndex !== -1) {
+      const sheet = logoSheetRef.current;
+      if (!sheet?.complete || !sheet.naturalWidth) {
+        setGenerationMessage('The logo image is not available yet. Check the image file and try again.');
+        return;
+      }
+
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 220;
+        canvas.height = 220;
+        const context = canvas.getContext('2d');
+        if (!context) {
+          setGenerationMessage('Could not create the company logo. Try another browser.');
+          return;
+        }
+        const scale = sheet.naturalWidth / 512;
+        context.drawImage(
+          sheet,
+          -logoColumns[companyIndex % 5] * scale,
+          -logoRows[Math.floor(companyIndex / 5)] * scale,
+          70 * scale,
+          70 * scale,
+          0, 0, canvas.width, canvas.height,
+        );
+        logo = canvas.toDataURL('image/png');
+      } catch {
+        setGenerationMessage('Could not create the company logo. Check the image file and try again.');
+        return;
+      }
+    }
+
     setEmail({
       template,
       fields: Object.fromEntries(Object.entries(fields).map(([name, value]) => [name, value.trim()])),
+      company: selectedCompany,
+      logo,
     });
     setCopyMessage('');
     setComposeMessage('');
+    setGenerationMessage('');
   }
 
   function openDraft(event) {
@@ -100,7 +168,9 @@ export default function EmailGenerator() {
             'text/plain': new Blob([preview.innerText], { type: 'text/plain' }),
           }),
         ]);
-        setCopyMessage('Formatted email copied to your clipboard.');
+        setCopyMessage(email.logo
+          ? 'Formatted email copied. If the logo does not paste, download it and insert it manually.'
+          : 'Formatted email copied to your clipboard.');
       } else if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(preview.innerText);
         setCopyMessage('Copied as plain text; rich-text copying is not supported in this browser.');
@@ -122,6 +192,7 @@ export default function EmailGenerator() {
 
       <div className="generator-layout">
         <form className="generator-form" onSubmit={generateEmail}>
+          <img ref={logoSheetRef} src={brandLogos} alt="" hidden />
           <div className="section-heading">
             <span className="step-number">01</span>
             <div>
@@ -138,6 +209,35 @@ export default function EmailGenerator() {
               </select>
             </label>
             <p className="field-hint" id="template-description">{template.description} Drafts are kept when switching templates.</p>
+            {template.fields.some((field) => field.name === 'organization') ? (
+              <>
+                <label>
+                  Company picker
+                  <select value={selectedCompany} onChange={chooseCompany} aria-describedby="company-description">
+                    <option value="">Custom organization</option>
+                    {companies.map((company) => <option key={company} value={company}>{company}</option>)}
+                  </select>
+                </label>
+                {companyIndex !== -1 && (
+                  <div className="selected-company">
+                    <span
+                      className="company-logo"
+                      aria-hidden="true"
+                      style={{
+                        backgroundImage: `url("${brandLogos}")`,
+                        backgroundPosition: `${logoColumns[companyIndex % 5]}px ${logoRows[Math.floor(companyIndex / 5)]}px`,
+                      }}
+                    />
+                    <span>{selectedCompany}</span>
+                  </div>
+                )}
+                <p className="field-hint" id="company-description">
+                  Selecting a company fills in the organization name and adds its logo. Edit the sender name separately.
+                </p>
+              </>
+            ) : (
+              <p className="field-hint">The course request template impersonates a person rather than a company.</p>
+            )}
             {template.fields.map((field) => (
               <label key={field.name}>
                 {field.label}
@@ -156,6 +256,7 @@ export default function EmailGenerator() {
             ))}
           </div>
           <button className="primary-button" type="submit">Generate email <span aria-hidden="true">→</span></button>
+          <p className="copy-message" role="status">{generationMessage}</p>
         </form>
 
         <section className="preview-section" aria-labelledby="preview-title">
@@ -173,11 +274,15 @@ export default function EmailGenerator() {
               <div className="email-preview" ref={previewRef}>
                 <p className="email-subject"><strong>Subject:</strong> {email.template.subject(email.fields)}</p>
                 <div className="email-body">
+                  {email.logo && <img className="email-logo" src={email.logo} alt={`${email.company} logo`} width="100" height="100" />}
                   {email.template.body(email.fields)}
                   <p><em>Training simulation — this message is not a real request.</em></p>
                 </div>
               </div>
               <button className="secondary-button" type="button" onClick={copyEmail}>Copy email</button>
+              {email.logo && (
+                <a className="download-logo" href={email.logo} download={`${email.company}-logo.png`}>Download logo</a>
+              )}
               <p className="copy-message" role="status">{copyMessage}</p>
             </>
           ) : (
@@ -222,7 +327,7 @@ export default function EmailGenerator() {
             </label>
           </div>
           <p className="field-hint compose-hint">
-            Drafts open as plain text. To keep the formatting, copy the preview and paste it into your email.
+            Drafts open as plain text. Copy and paste the preview to keep formatting; if the logo does not paste, download and insert it.
             Only send simulations to participants who have agreed to receive them.
           </p>
           {!email && <p className="preview-notice">Generate an email before opening a draft.</p>}

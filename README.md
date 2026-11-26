@@ -21,6 +21,12 @@ again after editing to update the preview. You can copy the preview as rich text
 supported browsers; otherwise, use the plain-text copy or select the preview manually.
 Use generated messages only in classroom simulations with participants' permission.
 
+For templates involving an organization, choose a company from the logo picker or
+enter a custom organization. The picker fills in the organization name; the sender
+name can be edited separately. The selected logo appears in the generated preview
+and is included in the rich-text copy. If your email service does not retain the
+image when pasting, download the logo and insert it manually.
+
 After generating a message, choose **Default email app**, **Gmail**, or
 **Outlook.com** and optionally enter a recipient address to open a prefilled draft.
 The draft opens as plain text; paste the copied preview if you want its formatting.
