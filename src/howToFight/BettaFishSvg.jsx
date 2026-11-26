@@ -3,6 +3,7 @@ import { useId } from 'react';
 export default function BettaFishSvg({ variant = 'attacker', isDead = false }) {
   const uid = useId().replace(/:/g, '');
   const isCrimson = variant === 'attacker';
+  const isGold = variant === 'gold';
 
   const bodyGrad = `body-${uid}`;
   const finGrad = `fin-${uid}`;
@@ -11,8 +12,8 @@ export default function BettaFishSvg({ variant = 'attacker', isDead = false }) {
   const scalePat = `scales-${uid}`;
   const bodyClip = `clip-${uid}`;
 
-  const rayColor = isCrimson ? 'rgba(65, 4, 4, 0.42)' : 'rgba(120, 215, 255, 0.36)';
-  const scaleStroke = isCrimson ? 'rgba(255, 165, 130, 0.24)' : 'rgba(130, 230, 255, 0.28)';
+  const rayColor = isGold ? 'rgba(102, 62, 4, 0.42)' : isCrimson ? 'rgba(65, 4, 4, 0.42)' : 'rgba(120, 215, 255, 0.36)';
+  const scaleStroke = isGold ? 'rgba(255, 239, 159, 0.4)' : isCrimson ? 'rgba(255, 165, 130, 0.24)' : 'rgba(130, 230, 255, 0.28)';
 
   return (
     <svg
@@ -22,7 +23,14 @@ export default function BettaFishSvg({ variant = 'attacker', isDead = false }) {
     >
       <defs>
         <linearGradient id={bodyGrad} x1="12%" y1="10%" x2="88%" y2="90%">
-          {isCrimson ? (
+          {isGold ? (
+            <>
+              <stop offset="0%" stopColor="#ffe17a" />
+              <stop offset="42%" stopColor="#d99b19" />
+              <stop offset="78%" stopColor="#98600c" />
+              <stop offset="100%" stopColor="#5c3405" />
+            </>
+          ) : isCrimson ? (
             <>
               <stop offset="0%" stopColor="#d92b1a" />
               <stop offset="42%" stopColor="#9e110b" />
@@ -40,7 +48,13 @@ export default function BettaFishSvg({ variant = 'attacker', isDead = false }) {
         </linearGradient>
 
         <linearGradient id={finGrad} x1="0%" y1="15%" x2="100%" y2="85%">
-          {isCrimson ? (
+          {isGold ? (
+            <>
+              <stop offset="0%" stopColor="#ffed9a" stopOpacity="0.88" />
+              <stop offset="45%" stopColor="#e9ad2d" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#a5680b" stopOpacity="0.96" />
+            </>
+          ) : isCrimson ? (
             <>
               <stop offset="0%" stopColor="#ff4d2e" stopOpacity="0.88" />
               <stop offset="45%" stopColor="#c41912" stopOpacity="0.95" />
@@ -56,7 +70,13 @@ export default function BettaFishSvg({ variant = 'attacker', isDead = false }) {
         </linearGradient>
 
         <radialGradient id={finEdgeGrad} cx="65%" cy="50%" r="65%">
-          {isCrimson ? (
+          {isGold ? (
+            <>
+              <stop offset="0%" stopColor="#98600c" stopOpacity="0.98" />
+              <stop offset="72%" stopColor="#e5a528" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#ffe58a" stopOpacity="0.62" />
+            </>
+          ) : isCrimson ? (
             <>
               <stop offset="0%" stopColor="#850c08" stopOpacity="0.98" />
               <stop offset="72%" stopColor="#d92718" stopOpacity="0.9" />
@@ -170,7 +190,7 @@ export default function BettaFishSvg({ variant = 'attacker', isDead = false }) {
         <path
           d="M169,66 C160,75 160,89 169,97"
           fill="none"
-          stroke={isCrimson ? 'rgba(255, 130, 100, 0.45)' : 'rgba(110, 225, 255, 0.5)'}
+          stroke={isGold ? 'rgba(255, 231, 155, 0.55)' : isCrimson ? 'rgba(255, 130, 100, 0.45)' : 'rgba(110, 225, 255, 0.5)'}
           strokeWidth="1.4"
           strokeLinecap="round"
         />
@@ -180,8 +200,8 @@ export default function BettaFishSvg({ variant = 'attacker', isDead = false }) {
       <path
         className="betta-pectoral-fin"
         d="M156,84 C144,82 132,90 130,101 C140,103 152,98 158,90 Z"
-        fill={isCrimson ? 'rgba(255, 130, 105, 0.45)' : 'rgba(130, 225, 255, 0.48)'}
-        stroke={isCrimson ? 'rgba(255, 200, 180, 0.35)' : 'rgba(210, 248, 255, 0.4)'}
+        fill={isGold ? 'rgba(255, 219, 118, 0.5)' : isCrimson ? 'rgba(255, 130, 105, 0.45)' : 'rgba(130, 225, 255, 0.48)'}
+        stroke={isGold ? 'rgba(255, 242, 190, 0.45)' : isCrimson ? 'rgba(255, 200, 180, 0.35)' : 'rgba(210, 248, 255, 0.4)'}
         strokeWidth="0.9"
       />
 
@@ -206,7 +226,7 @@ export default function BettaFishSvg({ variant = 'attacker', isDead = false }) {
       ) : (
         <g>
           <circle cx="182" cy="76" r="6.5" fill="#0d0d0d" />
-          <circle cx="182" cy="76" r="5.2" fill={isCrimson ? '#d9822b' : '#58c4ff'} />
+          <circle cx="182" cy="76" r="5.2" fill={isGold ? '#f5cb5b' : isCrimson ? '#d9822b' : '#58c4ff'} />
           <circle cx="183" cy="76" r="3.4" fill="#080808" />
           <circle cx="184.5" cy="74.2" r="1.5" fill="#ffffff" />
           <circle cx="180.8" cy="77.8" r="0.7" fill="rgba(255,255,255,0.7)" />
