@@ -15,7 +15,11 @@ export default function BettaFishSvg({ variant = 'attacker', isDead = false }) {
   const scaleStroke = isCrimson ? 'rgba(255, 165, 130, 0.24)' : 'rgba(130, 230, 255, 0.28)';
 
   return (
-    <svg viewBox="0 0 220 165" className="betta-svg" aria-hidden="true">
+    <svg
+      viewBox="0 0 220 165"
+      className={`betta-svg ${isDead ? 'is-dead-fish' : 'is-swimming-fish'}`}
+      aria-hidden="true"
+    >
       <defs>
         <linearGradient id={bodyGrad} x1="12%" y1="10%" x2="88%" y2="90%">
           {isCrimson ? (
@@ -87,8 +91,10 @@ export default function BettaFishSvg({ variant = 'attacker', isDead = false }) {
         </clipPath>
       </defs>
 
-      {/* Flowing Halfmoon Caudal (Tail) Fin */}
-      <g className="betta-tail-fin">
+      {/* Animated swimming fish group */}
+      <g className="betta-swim-body">
+        {/* Flowing Halfmoon Caudal (Tail) Fin */}
+        <g className="betta-tail-fin">
         <path
           d="M80,82 C62,48 36,24 14,34 C4,40 12,56 8,68 C2,82 6,96 12,108 C6,122 18,136 34,132 C54,126 68,108 80,89 Z"
           fill={`url(#${finEdgeGrad})`}
@@ -134,6 +140,7 @@ export default function BettaFishSvg({ variant = 'attacker', isDead = false }) {
 
       {/* Pelvic (Ventral) Fins */}
       <path
+        className="betta-pelvic-fin"
         d="M158,100 C152,118 144,132 136,138 C148,136 162,124 170,98 Z"
         fill={`url(#${finGrad})`}
         opacity="0.92"
@@ -152,20 +159,22 @@ export default function BettaFishSvg({ variant = 'attacker', isDead = false }) {
       </g>
 
       {/* Flared Gill Operculum / Betta Fighting Beard */}
-      <path
-        d="M166,64 C156,74 156,90 166,99"
-        fill="none"
-        stroke="rgba(0, 0, 0, 0.45)"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M169,66 C160,75 160,89 169,97"
-        fill="none"
-        stroke={isCrimson ? 'rgba(255, 130, 100, 0.45)' : 'rgba(110, 225, 255, 0.5)'}
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      />
+      <g className="betta-gill-flare">
+        <path
+          d="M166,64 C156,74 156,90 166,99"
+          fill="none"
+          stroke="rgba(0, 0, 0, 0.45)"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+        <path
+          d="M169,66 C160,75 160,89 169,97"
+          fill="none"
+          stroke={isCrimson ? 'rgba(255, 130, 100, 0.45)' : 'rgba(110, 225, 255, 0.5)'}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+      </g>
 
       {/* Translucent Fluttering Pectoral Fin */}
       <path
@@ -201,6 +210,16 @@ export default function BettaFishSvg({ variant = 'attacker', isDead = false }) {
           <circle cx="183" cy="76" r="3.4" fill="#080808" />
           <circle cx="184.5" cy="74.2" r="1.5" fill="#ffffff" />
           <circle cx="180.8" cy="77.8" r="0.7" fill="rgba(255,255,255,0.7)" />
+        </g>
+      )}
+      </g>
+
+      {/* Tiny trailing swim bubbles when alive */}
+      {!isDead && (
+        <g className="betta-swim-bubbles" aria-hidden="true">
+          <circle className="betta-swim-bubble bubble-a" cx="204" cy="64" r="3.2" />
+          <circle className="betta-swim-bubble bubble-b" cx="196" cy="54" r="2.2" />
+          <circle className="betta-swim-bubble bubble-c" cx="186" cy="46" r="1.7" />
         </g>
       )}
     </svg>

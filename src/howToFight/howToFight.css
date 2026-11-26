@@ -174,43 +174,146 @@
   overflow: visible;
 }
 
+.betta-swim-body {
+  transform-box: fill-box;
+  transform-origin: 62% 52%;
+  animation: bettaSwimUndulate 1.35s ease-in-out infinite alternate;
+}
+
 .betta-tail-fin {
   transform-box: fill-box;
-  transform-origin: 90% 50%;
-  animation: bettaTailWave 0.75s ease-in-out infinite alternate;
+  transform-origin: 96% 52%;
+  animation: bettaTailWave 0.62s ease-in-out infinite alternate;
 }
 
 .betta-dorsal-fin {
   transform-box: fill-box;
-  transform-origin: 50% 90%;
-  animation: bettaFinFlutter 1.1s ease-in-out infinite alternate;
+  transform-origin: 58% 92%;
+  animation: bettaDorsalWave 0.95s ease-in-out infinite alternate;
 }
 
 .betta-anal-fin {
   transform-box: fill-box;
-  transform-origin: 50% 10%;
-  animation: bettaFinFlutter 0.95s ease-in-out infinite alternate-reverse;
+  transform-origin: 55% 8%;
+  animation: bettaAnalWave 0.85s ease-in-out infinite alternate-reverse;
+}
+
+.betta-pelvic-fin {
+  transform-box: fill-box;
+  transform-origin: 82% 8%;
+  animation: bettaPelvicSway 0.8s ease-in-out infinite alternate;
 }
 
 .betta-pectoral-fin {
   transform-box: fill-box;
-  transform-origin: 90% 25%;
-  animation: bettaPectoralBeat 0.55s ease-in-out infinite alternate;
+  transform-origin: 92% 24%;
+  animation: bettaPectoralBeat 0.46s ease-in-out infinite alternate;
+}
+
+.betta-gill-flare {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bettaGillBreathe 1.1s ease-in-out infinite alternate;
+}
+
+.betta-swim-bubble {
+  fill: rgba(255, 255, 255, 0.55);
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 0.9;
+  animation: bettaSwimBubbleRise 1.7s ease-out infinite;
+}
+
+.betta-swim-bubble.bubble-b {
+  animation-delay: 0.55s;
+  animation-duration: 1.95s;
+}
+
+.betta-swim-bubble.bubble-c {
+  animation-delay: 1.05s;
+  animation-duration: 1.55s;
+}
+
+/* Faster, more vigorous fin strokes while aggressively fighting or fleeing */
+.is-fighting-left .betta-swim-body,
+.is-fighting-right .betta-swim-body,
+.is-fleeing .betta-swim-body {
+  animation-duration: 0.65s;
+}
+
+.is-fighting-left .betta-tail-fin,
+.is-fighting-right .betta-tail-fin,
+.is-fleeing .betta-tail-fin {
+  animation-duration: 0.28s;
+}
+
+.is-fighting-left .betta-pectoral-fin,
+.is-fighting-right .betta-pectoral-fin,
+.is-fleeing .betta-pectoral-fin {
+  animation-duration: 0.24s;
+}
+
+.is-fighting-left .betta-dorsal-fin,
+.is-fighting-right .betta-dorsal-fin,
+.is-fighting-left .betta-anal-fin,
+.is-fighting-right .betta-anal-fin,
+.is-fleeing .betta-dorsal-fin,
+.is-fleeing .betta-anal-fin {
+  animation-duration: 0.45s;
+}
+
+/* Freeze all swim motion once dead */
+.betta-svg.is-dead-fish * {
+  animation: none !important;
+}
+
+@keyframes bettaSwimUndulate {
+  0% { transform: translateY(-4px) rotate(-2.5deg); }
+  50% { transform: translateY(1px) rotate(1deg); }
+  100% { transform: translateY(4px) rotate(2.8deg); }
 }
 
 @keyframes bettaTailWave {
-  from { transform: skewY(-4deg) scaleX(0.96); }
-  to { transform: skewY(5deg) scaleX(1.03); }
+  0% { transform: rotate(-11deg) skewY(-7deg) scaleX(0.92); }
+  100% { transform: rotate(12deg) skewY(8deg) scaleX(1.06); }
 }
 
-@keyframes bettaFinFlutter {
-  from { transform: skewX(-3deg) scaleY(0.97); }
-  to { transform: skewX(4deg) scaleY(1.03); }
+@keyframes bettaDorsalWave {
+  0% { transform: rotate(-5deg) skewX(-7deg) scaleY(0.94); }
+  100% { transform: rotate(6deg) skewX(8deg) scaleY(1.06); }
+}
+
+@keyframes bettaAnalWave {
+  0% { transform: rotate(-6deg) skewX(-6deg) scaleY(0.94); }
+  100% { transform: rotate(7deg) skewX(8deg) scaleY(1.06); }
+}
+
+@keyframes bettaPelvicSway {
+  0% { transform: rotate(-12deg) skewX(-5deg); }
+  100% { transform: rotate(14deg) skewX(6deg); }
 }
 
 @keyframes bettaPectoralBeat {
-  from { transform: rotate(-10deg) scale(0.96); }
-  to { transform: rotate(12deg) scale(1.04); }
+  0% { transform: rotate(-20deg) scale(0.93); }
+  100% { transform: rotate(24deg) scale(1.07); }
+}
+
+@keyframes bettaGillBreathe {
+  0% { transform: scaleX(1); opacity: 0.85; }
+  100% { transform: scaleX(1.18); opacity: 1; }
+}
+
+@keyframes bettaSwimBubbleRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px) scale(0.5);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-14px, -28px) scale(1.25);
+  }
 }
 
 .fish-cracks-overlay {
