@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import templates from './emailTemplates.jsx';
+import FishingGame from './FishingGame.jsx';
 import brandLogos from '../assets/brand-logos.avif';
 
 const companies = [
@@ -338,6 +339,7 @@ export default function EmailGenerator() {
           <p className="copy-message" role="status">{composeMessage}</p>
         </form>
       </section>
+      <FishingGame />
     </section>
   );
 }

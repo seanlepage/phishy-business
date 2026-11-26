@@ -1,0 +1,207 @@
+.fishing-game {
+  margin-top: 40px;
+}
+
+.fishing-game-launch {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.fishing-game-water {
+  display: grid;
+  width: 88px;
+  height: 55px;
+  place-items: center;
+  border-radius: 50%;
+  background: #a7ded7;
+  box-shadow: inset 0 -7px #78c8c0;
+}
+
+.fishing-game-water svg {
+  width: 48px;
+  animation: fishing-game-bob 2s ease-in-out infinite;
+}
+
+.fishing-game-card {
+  width: min(100%, 430px);
+  padding: 20px;
+  border: 1px solid #b7cfca;
+  border-radius: 12px;
+  background: #fffefa;
+}
+
+.fishing-game-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.fishing-game-heading h2 {
+  margin: 3px 0 0;
+  font-size: 20px;
+}
+
+.fishing-game-card > p {
+  margin: 12px 0;
+  color: #597474;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.fishing-game-card .fishing-game-eyebrow {
+  margin: 0;
+  color: #167c7d;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.fishing-game-close {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #e6f0e9;
+  color: #076666;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fishing-game-card .fishing-game-score {
+  color: #076666;
+  font-weight: bold;
+}
+
+.fishing-game-pond {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(#c9ede4 0 10%, #91d6d0 10%, #388f9d);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.fishing-game-surface {
+  position: absolute;
+  top: 10%;
+  width: 100%;
+  border-top: 3px solid #e6faf1;
+  opacity: .8;
+}
+
+.fishing-game-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border-left: 2px solid #fff9e9;
+}
+
+.fishing-game-lure {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  width: 38px;
+  transform: translate(-50%, -50%);
+}
+
+.fishing-game-lure svg {
+  display: block;
+  width: 100%;
+}
+
+.fishing-game-fish {
+  position: absolute;
+  width: 25%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.fishing-game-fish.is-caught { animation: fishing-game-reel-in 700ms ease-in forwards; }
+.fishing-game-fish.is-lost { animation: fishing-game-escape 700ms ease-in forwards; }
+.fishing-game-lure.is-lost { animation: fishing-game-lure-lost 700ms ease-in forwards; }
+.fishing-game-line.is-lost { animation: fishing-game-line-lost 700ms ease-in forwards; }
+
+.fishing-game-debris {
+  position: absolute;
+  display: grid;
+  width: 10%;
+  aspect-ratio: 1;
+  place-items: center;
+  font-size: clamp(18px, 5vw, 30px);
+  line-height: 1;
+  transform: translate(-50%, -50%) rotate(-20deg);
+  pointer-events: none;
+}
+
+.fishing-game-debris-bottle { transform: translate(-50%, -50%) rotate(35deg); }
+
+.fishing-game-control {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  color: #076666;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.fishing-game-control span {
+  color: #597474;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.fishing-game-control input {
+  width: 100%;
+  accent-color: #076666;
+}
+
+.fishing-game-control input:focus-visible {
+  outline: 3px solid #076666;
+  outline-offset: 3px;
+}
+
+.fishing-game-finish {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  font-size: 56px;
+}
+
+.fishing-game-replay { margin-top: 14px; }
+
+@keyframes fishing-game-bob {
+  50% { transform: translateY(-4px) rotate(3deg); }
+}
+
+@keyframes fishing-game-reel-in {
+  to { transform: translate(-50%, calc(-50% - 45px)) scale(.7); opacity: 0; }
+}
+
+@keyframes fishing-game-escape {
+  to { transform: translate(calc(-50% - 70px), calc(-50% + 15px)) rotate(-10deg); opacity: 0; }
+}
+
+@keyframes fishing-game-lure-lost {
+  30% { transform: translate(-50%, -50%) rotate(18deg); }
+  to { transform: translate(-50%, calc(-50% + 30px)) rotate(-25deg); opacity: 0; }
+}
+
+@keyframes fishing-game-line-lost {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fishing-game-water svg,
+  .fishing-game-fish.is-caught,
+  .fishing-game-fish.is-lost,
+  .fishing-game-lure.is-lost,
+  .fishing-game-line.is-lost { animation: none; }
+}
