@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import EmailGenerator from './EmailGenerator.jsx';
 import HowToFight from './HowToFight.jsx';
+import FishingIntro from './FishingIntro.jsx';
+import Home from './Home.jsx';
 
 const pages = [
+  { id: 'home', title: 'Home' },
   { id: 'generate-email', title: 'Generate Email' },
   { id: 'about-phishing', title: 'About Phishing' },
   { id: 'how-to-fight', title: 'How to Fight' },
@@ -31,6 +34,10 @@ function TopBar({ currentPage }) {
 }
 
 function PageContent({ page }) {
+  if (page.id === 'home') {
+    return <Home />;
+  }
+
   if (page.id === 'generate-email') {
     return <EmailGenerator />;
   }
@@ -41,13 +48,25 @@ function PageContent({ page }) {
 
   return (
     <section className="content-panel" aria-labelledby="page-title">
-      <h1 id="page-title" className="visually-hidden">{page.title}</h1>
+      <h1 id="page-title">{page.title}</h1>
+      <p>This section is coming soon.</p>
     </section>
   );
 }
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(getCurrentPage);
+  const [showIntro, setShowIntro] = useState(
+    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  const introPlayed = useRef(showIntro);
+
+  useEffect(() => {
+    if (!showIntro && introPlayed.current) {
+      document.getElementById('main-content')?.focus();
+      introPlayed.current = false;
+    }
+  }, [showIntro]);
 
   useEffect(() => {
     function handleNavigation() {
@@ -60,29 +79,32 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = `${currentPage.title} | Phishy`;
+    document.title = `${currentPage.title} | Phishy Buisness`;
   }, [currentPage]);
 
   return (
     <>
-      <a
-        className="skip-link"
-        href="#main-content"
-        onClick={(event) => {
-          event.preventDefault();
-          document.getElementById('main-content')?.focus();
-        }}
-      >
-        Skip to content
-      </a>
-      <TopBar currentPage={currentPage} />
-      <main
-        id="main-content"
-        className={currentPage.id === 'how-to-fight' ? 'fight-main' : undefined}
-        tabIndex={-1}
-      >
-        <PageContent key={currentPage.id} page={currentPage} />
-      </main>
+      {showIntro && <FishingIntro onFinish={() => setShowIntro(false)} />}
+      <div inert={showIntro ? true : undefined}>
+        <a
+          className="skip-link"
+          href="#main-content"
+          onClick={(event) => {
+            event.preventDefault();
+            document.getElementById('main-content')?.focus();
+          }}
+        >
+          Skip to content
+        </a>
+        <TopBar currentPage={currentPage} />
+        <main
+          id="main-content"
+          className={currentPage.id === 'how-to-fight' ? 'fight-main' : currentPage.id === 'home' ? 'home-main' : undefined}
+          tabIndex={-1}
+        >
+          <PageContent key={currentPage.id} page={currentPage} />
+        </main>
+      </div>
     </>
   );
 }

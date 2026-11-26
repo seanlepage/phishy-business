@@ -1,0 +1,128 @@
+.fishing-intro {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #a9ded5 0%, #e1efda 57%, #52b8b1 57%);
+  color: #155e5d;
+  animation: intro-exit 0.55s ease-in 3.65s both;
+}
+
+.intro-sun {
+  position: absolute;
+  top: 12%;
+  right: 18%;
+  width: clamp(70px, 11vw, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe4a3;
+  box-shadow: 0 0 0 20px rgb(255 228 163 / 20%);
+}
+
+.intro-island {
+  position: absolute;
+  top: 51%;
+  width: 35%;
+  height: 9%;
+  border-radius: 50% 50% 0 0;
+  background: #80bca2;
+}
+
+.intro-island-left { left: -12%; }
+.intro-island-right { right: -9%; width: 43%; background: #95c6ad; }
+
+.intro-water {
+  position: absolute;
+  inset: 57% 0 0;
+  overflow: hidden;
+  background: linear-gradient(#52b8b1, #168f96);
+}
+
+.intro-wave {
+  position: absolute;
+  left: -15%;
+  width: 130%;
+  height: 22%;
+  border-top: 3px solid rgb(219 248 231 / 35%);
+  border-radius: 50%;
+  animation: intro-drift 3s ease-in-out infinite alternate;
+}
+
+.intro-wave-one { top: 24%; }
+.intro-wave-two { top: 65%; animation-delay: -1.5s; }
+
+.intro-heading {
+  position: absolute;
+  top: clamp(32px, 10vh, 100px);
+  left: 50%;
+  width: 90%;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.intro-heading > span {
+  font-size: clamp(11px, 1.5vw, 15px);
+  font-weight: bold;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.intro-heading p {
+  margin: 10px 0 0;
+  font-size: clamp(25px, 4vw, 48px);
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.intro-scene {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  width: min(94vw, 850px);
+  max-height: 70%;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
+.intro-line {
+  transform-origin: 565px 135px;
+  animation: intro-reel-line 3.2s ease-in-out both;
+}
+
+.intro-envelope { animation: intro-reel-envelope 3.2s ease-in-out both; }
+
+.intro-skip {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  padding: 10px 16px;
+  border: 1px solid #155e5d;
+  border-radius: 999px;
+  background: #f7f0e5;
+  color: #155e5d;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.intro-skip:hover { background: white; }
+
+@keyframes intro-reel-envelope {
+  0%, 25% { transform: translateY(0); }
+  75%, 100% { transform: translateY(-105px); }
+}
+
+@keyframes intro-reel-line {
+  0%, 25% { transform: scaleY(1); }
+  75%, 100% { transform: scaleY(.5435); }
+}
+
+@keyframes intro-drift {
+  from { transform: translateX(-3%); }
+  to { transform: translateX(3%); }
+}
+
+@keyframes intro-exit {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
