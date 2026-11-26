@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import fishesVsImage from '../image_2026-11-24_131126701.png';
 
 const orgProtections = [
@@ -47,12 +47,12 @@ const DROWNING_BUBBLES = [
 ];
 
 const SHARD_PIECES = [
-  { id: 'head', tx: '130px', ty: '-85px', rot: '52deg', path: 'M95,48 Q125,52 142,72 Q125,92 95,96 Z' },
-  { id: 'top-fin', tx: '-24px', ty: '-125px', rot: '-44deg', path: 'M52,48 Q75,12 108,36 L95,52 Z' },
-  { id: 'belly', tx: '48px', ty: '115px', rot: '64deg', path: 'M52,82 L95,90 L82,118 Q60,112 52,82 Z' },
-  { id: 'tail-top', tx: '-135px', ty: '-72px', rot: '-72deg', path: 'M8,32 L48,64 L24,72 Z' },
-  { id: 'tail-btm', tx: '-120px', ty: '95px', rot: '-54deg', path: 'M10,110 L48,76 L26,68 Z' },
-  { id: 'core', tx: '-32px', ty: '34px', rot: '36deg', path: 'M48,52 L95,52 L95,88 L48,84 Z' },
+  { id: 'head', tx: '145px', ty: '-90px', rot: '56deg', path: 'M135,66 Q165,68 182,82 Q166,98 135,100 Z' },
+  { id: 'dorsal', tx: '-20px', ty: '-130px', rot: '-46deg', path: 'M78,62 Q105,16 146,44 L132,64 Z' },
+  { id: 'anal', tx: '52px', ty: '122px', rot: '64deg', path: 'M74,98 L138,104 L120,140 Q88,136 74,98 Z' },
+  { id: 'tail-top', tx: '-148px', ty: '-78px', rot: '-72deg', path: 'M10,36 L68,78 L34,86 Z' },
+  { id: 'tail-btm', tx: '-134px', ty: '102px', rot: '-54deg', path: 'M12,130 L68,90 L38,82 Z' },
+  { id: 'core', tx: '-34px', ty: '36px', rot: '38deg', path: 'M68,66 L136,66 L136,100 L68,96 Z' },
 ];
 
 function randomBetween(min, max) {
@@ -68,80 +68,208 @@ function PlaceholderImage({ label }) {
 }
 
 function BettaFishSvg({ variant, isDead = false }) {
-  const isAttacker = variant === 'attacker';
-  const bodyGradientId = isAttacker ? 'attacker-grad' : 'defender-grad';
-  const finGradientId = isAttacker ? 'attacker-fin' : 'defender-fin';
+  const uid = useId().replace(/:/g, '');
+  const isCrimson = variant === 'attacker';
+
+  const bodyGrad = `body-${uid}`;
+  const finGrad = `fin-${uid}`;
+  const finEdgeGrad = `fin-edge-${uid}`;
+  const sheenGrad = `sheen-${uid}`;
+  const scalePat = `scales-${uid}`;
+  const bodyClip = `clip-${uid}`;
+
+  const rayColor = isCrimson ? 'rgba(65, 4, 4, 0.42)' : 'rgba(120, 215, 255, 0.36)';
+  const scaleStroke = isCrimson ? 'rgba(255, 165, 130, 0.24)' : 'rgba(130, 230, 255, 0.28)';
 
   return (
-    <svg viewBox="0 0 180 140" className="betta-svg" aria-hidden="true">
+    <svg viewBox="0 0 220 165" className="betta-svg" aria-hidden="true">
       <defs>
-        <linearGradient id={bodyGradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor={isAttacker ? '#e65c00' : '#1cb5e0'} />
-          <stop offset="100%" stopColor={isAttacker ? '#991f00' : '#004e92'} />
+        <linearGradient id={bodyGrad} x1="12%" y1="10%" x2="88%" y2="90%">
+          {isCrimson ? (
+            <>
+              <stop offset="0%" stopColor="#d92b1a" />
+              <stop offset="42%" stopColor="#9e110b" />
+              <stop offset="78%" stopColor="#5c0707" />
+              <stop offset="100%" stopColor="#350304" />
+            </>
+          ) : (
+            <>
+              <stop offset="0%" stopColor="#2684ff" />
+              <stop offset="40%" stopColor="#0f3ea6" />
+              <stop offset="78%" stopColor="#081c59" />
+              <stop offset="100%" stopColor="#040d2e" />
+            </>
+          )}
         </linearGradient>
-        <linearGradient id={finGradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor={isAttacker ? '#ff8533' : '#56ccf2'} />
-          <stop offset="100%" stopColor={isAttacker ? '#b32400' : '#19547b'} />
+
+        <linearGradient id={finGrad} x1="0%" y1="15%" x2="100%" y2="85%">
+          {isCrimson ? (
+            <>
+              <stop offset="0%" stopColor="#ff4d2e" stopOpacity="0.88" />
+              <stop offset="45%" stopColor="#c41912" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#690808" stopOpacity="0.96" />
+            </>
+          ) : (
+            <>
+              <stop offset="0%" stopColor="#48c6ff" stopOpacity="0.88" />
+              <stop offset="48%" stopColor="#1452d6" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#0a1f6b" stopOpacity="0.96" />
+            </>
+          )}
         </linearGradient>
+
+        <radialGradient id={finEdgeGrad} cx="65%" cy="50%" r="65%">
+          {isCrimson ? (
+            <>
+              <stop offset="0%" stopColor="#850c08" stopOpacity="0.98" />
+              <stop offset="72%" stopColor="#d92718" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#ff6b4a" stopOpacity="0.62" />
+            </>
+          ) : (
+            <>
+              <stop offset="0%" stopColor="#0a2472" stopOpacity="0.98" />
+              <stop offset="72%" stopColor="#1f75ff" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#6be0ff" stopOpacity="0.65" />
+            </>
+          )}
+        </radialGradient>
+
+        <linearGradient id={sheenGrad} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.34" />
+          <stop offset="45%" stopColor="#ffffff" stopOpacity="0.06" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.28" />
+        </linearGradient>
+
+        <pattern id={scalePat} width="9" height="8" patternUnits="userSpaceOnUse">
+          <path
+            d="M0,4 Q4.5,0 9,4 Q4.5,8 0,4"
+            fill="none"
+            stroke={scaleStroke}
+            strokeWidth="0.9"
+          />
+        </pattern>
+
+        <clipPath id={bodyClip}>
+          <path d="M74,82 C92,62 126,55 158,60 C177,63 194,71 204,80 C197,89 182,97 162,101 C132,107 98,104 74,90 Z" />
+        </clipPath>
       </defs>
 
+      {/* Flowing Halfmoon Caudal (Tail) Fin */}
+      <g className="betta-tail-fin">
+        <path
+          d="M80,82 C62,48 36,24 14,34 C4,40 12,56 8,68 C2,82 6,96 12,108 C6,122 18,136 34,132 C54,126 68,108 80,89 Z"
+          fill={`url(#${finEdgeGrad})`}
+        />
+        <g stroke={rayColor} strokeWidth="1.25" fill="none" strokeLinecap="round">
+          <path d="M78,83 Q48,54 18,38" />
+          <path d="M78,84 Q46,64 12,52" />
+          <path d="M78,85 Q44,74 9,70" />
+          <path d="M78,86 Q44,85 8,86" />
+          <path d="M78,87 Q46,96 12,103" />
+          <path d="M78,88 Q50,108 18,120" />
+          <path d="M78,89 Q58,116 32,128" />
+        </g>
+      </g>
+
+      {/* Sweeping Dorsal Fin */}
+      <g className="betta-dorsal-fin">
+        <path
+          d="M90,66 C86,36 106,12 134,14 C150,16 156,36 146,59 C128,59 108,61 90,66 Z"
+          fill={`url(#${finGrad})`}
+        />
+        <g stroke={rayColor} strokeWidth="1.15" fill="none" strokeLinecap="round">
+          <path d="M98,64 Q98,38 112,21" />
+          <path d="M110,61 Q114,36 127,17" />
+          <path d="M123,60 Q130,36 141,21" />
+          <path d="M135,59 Q142,40 148,32" />
+        </g>
+      </g>
+
+      {/* Long Flowing Anal (Bottom) Fin */}
+      <g className="betta-anal-fin">
+        <path
+          d="M84,93 C84,126 102,150 132,150 C152,150 164,130 154,101 C132,105 106,104 84,93 Z"
+          fill={`url(#${finGrad})`}
+        />
+        <g stroke={rayColor} strokeWidth="1.15" fill="none" strokeLinecap="round">
+          <path d="M94,97 Q96,124 108,142" />
+          <path d="M108,101 Q112,128 122,147" />
+          <path d="M122,103 Q128,128 138,146" />
+          <path d="M136,103 Q144,124 150,138" />
+        </g>
+      </g>
+
+      {/* Pelvic (Ventral) Fins */}
       <path
-        d="M52,70 C28,30 6,22 4,48 C2,68 18,70 6,94 C10,118 34,108 52,76 Z"
-        fill={`url(#${finGradientId})`}
+        d="M158,100 C152,118 144,132 136,138 C148,136 162,124 170,98 Z"
+        fill={`url(#${finGrad})`}
         opacity="0.92"
       />
+
+      {/* Sculpted Fish Body */}
       <path
-        d="M64,52 C68,18 106,16 120,46 C104,48 82,50 64,52 Z"
-        fill={`url(#${finGradientId})`}
+        d="M74,82 C92,62 126,55 158,60 C177,63 194,71 204,80 C197,89 182,97 162,101 C132,107 98,104 74,90 Z"
+        fill={`url(#${bodyGrad})`}
       />
+
+      {/* Iridescent Scale Pattern & Top-to-Bottom Depth Sheen */}
+      <g clipPath={`url(#${bodyClip})`}>
+        <rect x="70" y="52" width="140" height="58" fill={`url(#${scalePat})`} />
+        <rect x="70" y="52" width="140" height="58" fill={`url(#${sheenGrad})`} />
+      </g>
+
+      {/* Flared Gill Operculum / Betta Fighting Beard */}
       <path
-        d="M66,86 C74,122 106,124 116,90 C98,88 80,88 66,86 Z"
-        fill={`url(#${finGradientId})`}
-      />
-      {isAttacker && (
-        <path
-          d="M142,56 C154,32 172,36 168,52 C166,60 158,58 160,51"
-          fill="none"
-          stroke="#ffd166"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-      )}
-      <ellipse cx="102" cy="70" rx="50" ry="23" fill={`url(#${bodyGradientId})`} />
-      <path
-        d="M124,55 Q118,70 124,85"
+        d="M166,64 C156,74 156,90 166,99"
         fill="none"
-        stroke="rgba(255,255,255,0.38)"
-        strokeWidth="2.5"
+        stroke="rgba(0, 0, 0, 0.45)"
+        strokeWidth="2.4"
         strokeLinecap="round"
       />
+      <path
+        d="M169,66 C160,75 160,89 169,97"
+        fill="none"
+        stroke={isCrimson ? 'rgba(255, 130, 100, 0.45)' : 'rgba(110, 225, 255, 0.5)'}
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+
+      {/* Translucent Fluttering Pectoral Fin */}
+      <path
+        className="betta-pectoral-fin"
+        d="M156,84 C144,82 132,90 130,101 C140,103 152,98 158,90 Z"
+        fill={isCrimson ? 'rgba(255, 130, 105, 0.45)' : 'rgba(130, 225, 255, 0.48)'}
+        stroke={isCrimson ? 'rgba(255, 200, 180, 0.35)' : 'rgba(210, 248, 255, 0.4)'}
+        strokeWidth="0.9"
+      />
+
+      {/* Mouth / Jaw Contour */}
+      <path
+        d="M204,80 Q196,82 190,85"
+        fill="none"
+        stroke="rgba(10, 5, 5, 0.65)"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+
+      {/* Realistic Layered Eye */}
       {isDead ? (
-        <g stroke="#fff" strokeWidth="2.6" strokeLinecap="round">
-          <line x1="132" y1="60" x2="142" y2="70" />
-          <line x1="142" y1="60" x2="132" y2="70" />
+        <g>
+          <circle cx="182" cy="76" r="6.2" fill="#cbd5e1" opacity="0.85" />
+          <g stroke="#1e293b" strokeWidth="2.2" strokeLinecap="round">
+            <line x1="178" y1="72" x2="186" y2="80" />
+            <line x1="186" y1="72" x2="178" y2="80" />
+          </g>
         </g>
       ) : (
         <g>
-          <circle cx="137" cy="64" r="5" fill="#fff" />
-          <circle cx="139" cy="64" r="2.6" fill="#111" />
-          <line
-            x1="130"
-            y1="56"
-            x2="144"
-            y2="60"
-            stroke="#1a1a1a"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-          />
+          <circle cx="182" cy="76" r="6.5" fill="#0d0d0d" />
+          <circle cx="182" cy="76" r="5.2" fill={isCrimson ? '#d9822b' : '#58c4ff'} />
+          <circle cx="183" cy="76" r="3.4" fill="#080808" />
+          <circle cx="184.5" cy="74.2" r="1.5" fill="#ffffff" />
+          <circle cx="180.8" cy="77.8" r="0.7" fill="rgba(255,255,255,0.7)" />
         </g>
       )}
-      <path
-        d={isDead ? 'M146,78 Q151,74 152,79' : 'M146,75 L153,73'}
-        stroke="#1a1a1a"
-        strokeWidth="2.2"
-        fill="none"
-        strokeLinecap="round"
-      />
     </svg>
   );
 }
@@ -151,29 +279,33 @@ export default function HowToFight() {
   const [scrollY, setScrollY] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Fish 1 state: alive -> dying (swims to foreground & blasts) -> dead (instructions revealed)
+  // Fish 1 state: alive -> dying (swims to foreground & blasts) -> dead
   const [fish1Hits, setFish1Hits] = useState(0);
   const [fish1HitFlash, setFish1HitFlash] = useState(false);
   const [fish1PopupKey, setFish1PopupKey] = useState(0);
   const [fish1Phase, setFish1Phase] = useState('alive'); // 'alive' | 'dying' | 'dead'
+  const [showOrgFromBlast, setShowOrgFromBlast] = useState(false);
 
-  // Fish 2 state: alive -> dying (swims to foreground & blasts) -> dead (instructions revealed)
+  // Fish 2 state: alive -> dying (swims to foreground & blasts) -> dead
   const [fish2Hits, setFish2Hits] = useState(0);
   const [fish2HitFlash, setFish2HitFlash] = useState(false);
   const [fish2PopupKey, setFish2PopupKey] = useState(0);
   const [fish2Phase, setFish2Phase] = useState('alive'); // 'alive' | 'dying' | 'dead'
+  const [showEmployeeFromBlast, setShowEmployeeFromBlast] = useState(false);
 
-  // Random swimming coordinates (% of viewport)
+  // Refs so camera can smoothly follow each fish's death blast directly to the revealed text
+  const orgSectionRef = useRef(null);
+  const employeeSectionRef = useRef(null);
+
+  // Swimming coordinates (% of viewport)
   const [fish1Pos, setFish1Pos] = useState({ x: 20, y: 36, facing: 1 });
   const [fish2Pos, setFish2Pos] = useState({ x: 78, y: 60, facing: -1 });
 
-  const isFish1Dead = fish1Phase === 'dead';
-  const isFish2Dead = fish2Phase === 'dead';
   const hasSlightlyScrolled = scrollY > 30;
   const isFightZone = scrollProgress >= 0.28;
   const isFish2Fleeing = fish1Phase !== 'alive' && scrollProgress >= 0.42 && fish2Phase === 'alive';
 
-  // Entry drowning bubbles only (no box/text)
+  // Entry drowning bubbles only
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setShowBubblesIntro(false);
@@ -181,7 +313,7 @@ export default function HowToFight() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Track scroll position & normalized progress
+  // Track scroll position & progress
   useEffect(() => {
     function handleScroll() {
       const currentY = window.scrollY || document.documentElement.scrollTop;
@@ -198,11 +330,13 @@ export default function HowToFight() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Random swimming when slightly scrolled, fighting when scrolled further, fleeing for Fish 2
+  // Random swimming on slight scroll; aggressive charging at each other in fight zone; fleeing for Fish 2
   useEffect(() => {
     if (!hasSlightlyScrolled) return undefined;
 
     function updateSwimPositions() {
+      const fightY = randomBetween(42, 56);
+
       if (fish1Phase === 'alive') {
         if (!isFightZone) {
           setFish1Pos((prev) => {
@@ -211,9 +345,10 @@ export default function HowToFight() {
             return { x: nextX, y: nextY, facing: nextX >= prev.x ? 1 : -1 };
           });
         } else {
+          // Aggressively swim right up against Fish 2
           setFish1Pos({
-            x: randomBetween(33, 41),
-            y: randomBetween(42, 54),
+            x: randomBetween(40, 46),
+            y: fightY + randomBetween(-3, 3),
             facing: 1,
           });
         }
@@ -222,7 +357,7 @@ export default function HowToFight() {
       if (fish2Phase === 'alive') {
         if (isFish2Fleeing) {
           setFish2Pos((prev) => {
-            const nextX = randomBetween(14, 86);
+            const nextX = randomBetween(12, 88);
             const nextY = randomBetween(20, 80);
             return { x: nextX, y: nextY, facing: nextX >= prev.x ? 1 : -1 };
           });
@@ -233,9 +368,10 @@ export default function HowToFight() {
             return { x: nextX, y: nextY, facing: nextX >= prev.x ? 1 : -1 };
           });
         } else {
+          // Aggressively swim right up against Fish 1
           setFish2Pos({
-            x: randomBetween(59, 67),
-            y: randomBetween(42, 54),
+            x: randomBetween(54, 60),
+            y: fightY + randomBetween(-3, 3),
             facing: -1,
           });
         }
@@ -243,10 +379,16 @@ export default function HowToFight() {
     }
 
     updateSwimPositions();
-    const intervalMs = isFish2Fleeing ? 1200 : isFightZone ? 1100 : 1850;
+    const intervalMs = isFish2Fleeing ? 1150 : isFightZone ? 650 : 1850;
     const interval = window.setInterval(updateSwimPositions, intervalMs);
     return () => window.clearInterval(interval);
   }, [hasSlightlyScrolled, isFightZone, isFish2Fleeing, fish1Phase, fish2Phase]);
+
+  function followCameraTo(ref) {
+    window.requestAnimationFrame(() => {
+      ref.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
 
   function handleFish1Click() {
     if (fish1Phase !== 'alive') return;
@@ -258,9 +400,14 @@ export default function HowToFight() {
 
     if (nextHits >= FIRST_FISH_MAX_HP) {
       setFish1Phase('dying');
+      // At peak of foreground blast, pan camera to the reveal spot & erupt text out of the blast
+      window.setTimeout(() => {
+        setShowOrgFromBlast(true);
+        followCameraTo(orgSectionRef);
+      }, 560);
       window.setTimeout(() => {
         setFish1Phase('dead');
-      }, 1050);
+      }, 1100);
     }
   }
 
@@ -275,9 +422,14 @@ export default function HowToFight() {
 
     if (nextHits >= SECOND_FISH_MAX_HP) {
       setFish2Phase('dying');
+      // At peak of foreground blast, pan camera to the reveal spot & erupt text out of the blast
+      window.setTimeout(() => {
+        setShowEmployeeFromBlast(true);
+        followCameraTo(employeeSectionRef);
+      }, 560);
       window.setTimeout(() => {
         setFish2Phase('dead');
-      }, 1050);
+      }, 1100);
     }
   }
 
@@ -312,12 +464,12 @@ export default function HowToFight() {
         </div>
       )}
 
-      {/* Interactive background fishes: swim randomly on slight scroll, fight on deeper scroll, lunge to foreground & blast on death */}
+      {/* Interactive realistic fighting fishes */}
       <div
         className={`fish-battle-bg ${hasSlightlyScrolled ? 'is-active' : ''}`}
         aria-label="Interactive background phishing fishes"
       >
-        {/* Fish 1 */}
+        {/* Fish 1 (Crimson Betta) */}
         {fish1Phase !== 'dead' && (
           <div
             className={[
@@ -334,7 +486,10 @@ export default function HowToFight() {
               <div className="death-blast-stage" aria-hidden="true">
                 <span className="death-blast-ring" />
                 <span className="death-blast-flash" />
-                <svg className="fish-shards-svg" viewBox="0 0 160 140">
+                <span className="dying-fish-foreground">
+                  <BettaFishSvg variant="attacker" isDead />
+                </span>
+                <svg className="fish-shards-svg" viewBox="0 0 200 160">
                   {SHARD_PIECES.map((shard) => (
                     <path
                       key={shard.id}
@@ -378,10 +533,10 @@ export default function HowToFight() {
                 >
                   <BettaFishSvg variant="attacker" />
                   {fish1Hits >= 2 && (
-                    <svg className="fish-cracks-overlay" viewBox="0 0 180 140" aria-hidden="true">
-                      <path d="M92,50 L102,68 L90,78 L108,90" />
-                      {fish1Hits >= 3 && <path d="M118,54 L110,72 L124,84" />}
-                      {fish1Hits >= 4 && <path d="M74,60 L88,72 L72,86" />}
+                    <svg className="fish-cracks-overlay" viewBox="0 0 220 165" aria-hidden="true">
+                      <path d="M118,62 L130,80 L116,92 L136,104" />
+                      {fish1Hits >= 3 && <path d="M150,64 L142,84 L158,98" />}
+                      {fish1Hits >= 4 && <path d="M92,70 L108,84 L90,98" />}
                     </svg>
                   )}
                 </span>
@@ -390,14 +545,7 @@ export default function HowToFight() {
           </div>
         )}
 
-        {/* Clash indicator only when scrolled into the fight zone and both are alive */}
-        {hasSlightlyScrolled && isFightZone && fish1Phase === 'alive' && fish2Phase === 'alive' && (
-          <div className="clash-sparks" aria-hidden="true">
-            <span>⚔️</span>
-          </div>
-        )}
-
-        {/* Fish 2 */}
+        {/* Fish 2 (Cobalt Blue Betta) */}
         {fish2Phase !== 'dead' && (
           <div
             className={[
@@ -418,7 +566,7 @@ export default function HowToFight() {
                 <span className="dying-fish-foreground">
                   <BettaFishSvg variant="defender" isDead />
                 </span>
-                <svg className="fish-shards-svg" viewBox="0 0 160 140">
+                <svg className="fish-shards-svg" viewBox="0 0 200 160">
                   {SHARD_PIECES.map((shard) => (
                     <path
                       key={shard.id}
@@ -466,9 +614,9 @@ export default function HowToFight() {
                 >
                   <BettaFishSvg variant="defender" />
                   {fish2Hits >= 2 && (
-                    <svg className="fish-cracks-overlay" viewBox="0 0 180 140" aria-hidden="true">
-                      <path d="M90,52 L104,70 L92,84" />
-                      {fish2Hits >= 3 && <path d="M116,56 L108,74 L122,86" />}
+                    <svg className="fish-cracks-overlay" viewBox="0 0 220 165" aria-hidden="true">
+                      <path d="M116,64 L132,82 L118,98" />
+                      {fish2Hits >= 3 && <path d="M148,66 L140,86 L156,100" />}
                     </svg>
                   )}
                 </span>
@@ -489,76 +637,88 @@ export default function HowToFight() {
         </div>
       </section>
 
-      {/* Mostly empty arena below hero; How to Fight instructions burst out of each fish's death blast */}
+      {/* Mostly empty scrollable space below hero; camera follows each fish's death blast directly to its revealed instructions */}
       <div className="fight-sections">
-        {isFish1Dead && (
-          <section className="content-panel fight-card blast-reveal-card">
-            <div className="fight-split">
-              <div>
-                <h2>Protecting your organization</h2>
-                <p>
-                  You can protect your organization’s information and infrastructure from phishing attacks by:
-                </p>
-                <ul>
-                  {orgProtections.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <PlaceholderImage label="Example placeholder: Organization security controls (DNS, DMARC, MFA)" />
+        <div ref={orgSectionRef} className="blast-anchor-zone">
+          {showOrgFromBlast && (
+            <div className="blast-origin-wrapper blast-origin-crimson">
+              <span className="card-blast-ring" aria-hidden="true" />
+              <span className="card-blast-glow" aria-hidden="true" />
+              <section className="content-panel fight-card blast-reveal-card">
+                <div className="fight-split">
+                  <div>
+                    <h2>Protecting your organization</h2>
+                    <p>
+                      You can protect your organization’s information and infrastructure from phishing attacks by:
+                    </p>
+                    <ul>
+                      {orgProtections.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <PlaceholderImage label="Example placeholder: Organization security controls (DNS, DMARC, MFA)" />
+                </div>
+              </section>
             </div>
-          </section>
-        )}
+          )}
+        </div>
 
-        {isFish2Dead && (
-          <>
-            <section className="content-panel fight-card blast-reveal-card">
-              <div className="fight-split">
-                <div>
-                  <h2>Reducing employee risk</h2>
-                  <p>
-                    Your employees can reduce their risk of falling victim to a phishing attack by:
-                  </p>
-                  <ul>
-                    {employeeProtections.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                    <li>
-                      verifying the sender’s legitimacy by contacting the sender through a separate channel, for example:
+        <div ref={employeeSectionRef} className="blast-anchor-zone">
+          {showEmployeeFromBlast && (
+            <div className="blast-origin-wrapper blast-origin-blue">
+              <span className="card-blast-ring" aria-hidden="true" />
+              <span className="card-blast-glow" aria-hidden="true" />
+              <div className="blast-reveal-stack">
+                <section className="content-panel fight-card blast-reveal-card">
+                  <div className="fight-split">
+                    <div>
+                      <h2>Reducing employee risk</h2>
+                      <p>
+                        Your employees can reduce their risk of falling victim to a phishing attack by:
+                      </p>
                       <ul>
-                        {verificationExamples.map((example) => (
-                          <li key={example}>{example}</li>
+                        {employeeProtections.map((item) => (
+                          <li key={item}>{item}</li>
                         ))}
+                        <li>
+                          verifying the sender’s legitimacy by contacting the sender through a separate channel, for example:
+                          <ul>
+                            {verificationExamples.map((example) => (
+                              <li key={example}>{example}</li>
+                            ))}
+                          </ul>
+                        </li>
+                        <li>
+                          avoiding SMS over the air, flash call (a near-instant dropped call that is automatically placed to a mobile number) and SMS as an MFA method
+                        </li>
                       </ul>
-                    </li>
-                    <li>
-                      avoiding SMS over the air, flash call (a near-instant dropped call that is automatically placed to a mobile number) and SMS as an MFA method
-                    </li>
-                  </ul>
-                </div>
-                <PlaceholderImage label="Example placeholder: Verifying suspicious messages on a separate channel" />
-              </div>
-            </section>
+                    </div>
+                    <PlaceholderImage label="Example placeholder: Verifying suspicious messages on a separate channel" />
+                  </div>
+                </section>
 
-            <section className="content-panel fight-card blast-reveal-card">
-              <div className="fight-split">
-                <div>
-                  <h2>Training and awareness</h2>
-                  <p>
-                    Employees should understand the importance of protecting their personal information and the organization’s information. Employees who are unaware of the signs of a social engineering attack might reveal information, whether sensitive or not. They may also unknowingly infect organizational devices, systems and networks.
-                  </p>
-                  <p>
-                    Phishing attacks are less likely to be successful when your workforce is informed and has received training on how to handle personal information, such as privacy awareness training, and on cyber security best practices. Organizations should also conduct internal phishing simulations to enhance employees’ understanding of the risks. This will help employees detect and avoid phishing attacks in a safe environment.
-                  </p>
-                  <p>
-                    Organizations can discuss smishing and vishing protection mechanisms with their telecommunications providers. Often, mobile network operators are better positioned to block attempts before these attempts reach users.
-                  </p>
-                </div>
-                <PlaceholderImage label="Example placeholder: Phishing simulation and awareness training" />
+                <section className="content-panel fight-card blast-reveal-card blast-reveal-delay">
+                  <div className="fight-split">
+                    <div>
+                      <h2>Training and awareness</h2>
+                      <p>
+                        Employees should understand the importance of protecting their personal information and the organization’s information. Employees who are unaware of the signs of a social engineering attack might reveal information, whether sensitive or not. They may also unknowingly infect organizational devices, systems and networks.
+                      </p>
+                      <p>
+                        Phishing attacks are less likely to be successful when your workforce is informed and has received training on how to handle personal information, such as privacy awareness training, and on cyber security best practices. Organizations should also conduct internal phishing simulations to enhance employees’ understanding of the risks. This will help employees detect and avoid phishing attacks in a safe environment.
+                      </p>
+                      <p>
+                        Organizations can discuss smishing and vishing protection mechanisms with their telecommunications providers. Often, mobile network operators are better positioned to block attempts before these attempts reach users.
+                      </p>
+                    </div>
+                    <PlaceholderImage label="Example placeholder: Phishing simulation and awareness training" />
+                  </div>
+                </section>
               </div>
-            </section>
-          </>
-        )}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
