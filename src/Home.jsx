@@ -48,7 +48,7 @@ export default function Home() {
           <a className="home-card" href="#about-phishing">
             <span className="home-card-number">01 / Learn</span>
             <h3>About phishing <span aria-hidden="true">↗</span></h3>
-            <p>Learn more about phishing. This section is coming soon.</p>
+            <p>Learn what phishing is, how a hook is built, and the red flags worth stopping for.</p>
           </a>
           <a className="home-card" href="#how-to-fight">
             <span className="home-card-number">02 / Protect</span>
