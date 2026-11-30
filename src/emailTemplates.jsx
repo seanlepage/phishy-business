@@ -1,3 +1,5 @@
+export const trainingUrl = 'https://seanlepage.github.io/phishy-business/?from=email';
+
 const templates = [
   {
     id: 'account',
@@ -16,7 +18,7 @@ const templates = [
       <>
         <p>Hello {fields.recipient},</p>
         <p>We are contacting you from <strong>{fields.organization}</strong> about {fields.issue}.</p>
-        <p>To avoid an interruption, please <strong>{fields.action}</strong> by <strong>{fields.deadline}</strong>.</p>
+        <p>To avoid an interruption, please <a href={trainingUrl}><strong>{fields.action}</strong></a> by <strong>{fields.deadline}</strong>.</p>
         <p>Thank you,<br />{fields.sender}</p>
       </>
     ),
@@ -40,7 +42,7 @@ const templates = [
       <>
         <p>Hi {fields.recipient},</p>
         <p><strong>{fields.organization}</strong> says {fields.item} is waiting for delivery. Unfortunately, {fields.problem}.</p>
-        <p>Before <strong>{fields.deadline}</strong>, please <strong>{fields.action}</strong> so the delivery can proceed.</p>
+        <p>Before <strong>{fields.deadline}</strong>, please <a href={trainingUrl}><strong>{fields.action}</strong></a> so the delivery can proceed.</p>
         <p>Regards,<br />{fields.sender}</p>
       </>
     ),
@@ -63,7 +65,7 @@ const templates = [
       <>
         <p>Congratulations, {fields.recipient}!</p>
         <p>You have been selected by <strong>{fields.organization}</strong> to receive {fields.reward}.</p>
-        <p>Your reward is available until <strong>{fields.deadline}</strong>. To claim it, simply <strong>{fields.action}</strong>.</p>
+        <p>Your reward is available until <strong>{fields.deadline}</strong>. To claim it, simply <a href={trainingUrl}><strong>{fields.action}</strong></a>.</p>
         <p>Best wishes,<br />{fields.sender}</p>
       </>
     ),
@@ -85,7 +87,7 @@ const templates = [
       <>
         <p>Dear {fields.recipient},</p>
         <p>I need your help with something for <strong>{fields.course}</strong>.</p>
-        <p>Could you <strong>{fields.task}</strong> before <strong>{fields.deadline}</strong>? Please treat this as time-sensitive.</p>
+        <p>Could you <a href={trainingUrl}><strong>{fields.task}</strong></a> before <strong>{fields.deadline}</strong>? Please treat this as time-sensitive.</p>
         <p>Thanks,<br />{fields.sender}</p>
       </>
     ),

@@ -107,6 +107,75 @@
 
 .intro-skip:hover { background: white; }
 
+.email-arrival {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(160deg, #155e5d, #168f96);
+  color: #fff9e9;
+  animation: intro-exit 0.55s ease-in 6.45s both;
+}
+
+.email-arrival-content {
+  max-width: 650px;
+  text-align: center;
+  animation: email-arrival-reveal 0.8s ease-out both;
+}
+
+.email-arrival-envelope {
+  width: min(160px, 30vw);
+  animation: email-arrival-swing 2s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+
+.email-arrival-label {
+  margin: 12px 0;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.email-arrival h1 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 46px);
+  line-height: 1.15;
+}
+
+.email-arrival-content > p:last-of-type {
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.5;
+}
+
+.email-arrival-continue {
+  padding: 12px 20px;
+  border: 1px solid #fff9e9;
+  border-radius: 999px;
+  background: #fff9e9;
+  color: #155e5d;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.email-arrival-continue:hover { background: white; }
+
+@keyframes email-arrival-reveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes email-arrival-swing {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email-arrival,
+  .email-arrival-content,
+  .email-arrival-envelope { animation: none; }
+}
+
 @keyframes intro-reel-envelope {
   0%, 25% { transform: translateY(0); }
   75%, 100% { transform: translateY(-105px); }

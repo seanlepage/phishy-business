@@ -67,8 +67,14 @@ function PageContent({ page }) {
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(getCurrentPage);
+  const [emailArrival] = useState(
+    () => new URLSearchParams(window.location.search).get('from') === 'email',
+  );
+  const [reducedMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
   const [showIntro, setShowIntro] = useState(
-    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    () => emailArrival || !reducedMotion,
   );
   const introPlayed = useRef(showIntro);
 
@@ -95,7 +101,13 @@ export default function App() {
 
   return (
     <>
-      {showIntro && <FishingIntro onFinish={() => setShowIntro(false)} />}
+      {showIntro && (
+        <FishingIntro
+          emailArrival={emailArrival}
+          reducedMotion={reducedMotion}
+          onFinish={() => setShowIntro(false)}
+        />
+      )}
       <div inert={showIntro ? true : undefined}>
         <a
           className="skip-link"
