@@ -13,8 +13,8 @@ npm run dev
 Open the local URL printed by Vite.
 
 The home page introduces phishing awareness and links to the email builder,
-the protection guide, and the upcoming About Phishing section. Existing page
-links can also be opened directly.
+the protection guide, and the About Phishing section. Existing page links can
+also be opened directly.
 
 The opening fishing animation can be skipped with **Skip intro** or Escape. It is
 automatically omitted when the device requests reduced motion.
@@ -38,6 +38,13 @@ After generating a message, choose **Default email app**, **Gmail**, or
 **Outlook.com** and optionally enter a recipient address to open a prefilled draft.
 The draft opens as plain text; paste the copied preview if you want its formatting.
 No email is sent automatically.
+
+### About Phishing
+
+The About Phishing page is a scroll-linked dive: as you scroll down, the background
+sinks from the sunlit surface through the twilight, midnight, abyssal, and hadal
+zones while a depth meter tracks your progress. It covers what phishing is, how a
+hook is built, common forms, red flags, and what to do after clicking a bad link.
 
 ### Production Build
 

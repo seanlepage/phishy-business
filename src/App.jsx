@@ -1,8 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
+import AboutPhishing from './AboutPhishing.jsx';
 import EmailGenerator from './EmailGenerator.jsx';
 import HowToFight from './HowToFight.jsx';
 import FishingIntro from './FishingIntro.jsx';
 import Home from './Home.jsx';
+
+const mainClasses = {
+  home: 'home-main',
+  'about-phishing': 'about-main',
+  'how-to-fight': 'fight-main',
+};
 
 const pages = [
   { id: 'home', title: 'Home' },
@@ -44,6 +51,10 @@ function PageContent({ page }) {
 
   if (page.id === 'how-to-fight') {
     return <HowToFight />;
+  }
+
+  if (page.id === 'about-phishing') {
+    return <AboutPhishing />;
   }
 
   return (
@@ -99,7 +110,7 @@ export default function App() {
         <TopBar currentPage={currentPage} />
         <main
           id="main-content"
-          className={currentPage.id === 'how-to-fight' ? 'fight-main' : currentPage.id === 'home' ? 'home-main' : undefined}
+          className={mainClasses[currentPage.id]}
           tabIndex={-1}
         >
           <PageContent key={currentPage.id} page={currentPage} />

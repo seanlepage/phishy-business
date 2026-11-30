@@ -52,7 +52,8 @@ main {
   padding: clamp(24px, 2.2917vw, 44px) 24px;
 }
 
-main.fight-main {
+main.fight-main,
+main.about-main {
   padding: 0;
 }
 
