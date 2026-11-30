@@ -27,6 +27,8 @@ a formatted training message. Drafts are retained when switching templates; gene
 again after editing to update the preview. You can copy the preview as rich text in
 supported browsers; otherwise, use the plain-text copy or select the preview manually.
 Use generated messages only in classroom simulations with participants' permission.
+Select **Need help? Open the flowchart** above the preview to view and scroll through
+the email builder flowchart. Close it with **Close** or Escape.
 
 For templates involving an organization, choose a company from the logo picker or
 enter a custom organization. The picker fills in the organization name; the sender
