@@ -55,6 +55,14 @@ npm run build
 npm run preview
 ```
 
+## Deploy to GitHub Pages
+
+In the repository settings, open **Pages** and set the build and deployment
+source to **GitHub Actions**. The workflow deploys the site when changes are
+pushed to `main`; it can also be started manually from the **Actions** tab.
+The workflow builds the site with the repository's Pages path, while local
+builds continue to use the root path.
+
 ## Recources
 - [Email security best practices (ITSM.60.002)](https://www.cyber.gc.ca/en/guidance/email-security-best-practices-itsm60002)
 - [Don't take the bait: Recognize and avoid phishing attacks - ITSAP.00.101](https://www.cyber.gc.ca/en/guidance/dont-take-bait-recognize-and-avoid-phishing-attacks)
