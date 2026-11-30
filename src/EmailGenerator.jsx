@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import templates from './emailTemplates.jsx';
 import FishingGame from './FishingGame.jsx';
 import brandLogos from '../assets/brand-logos.avif';
+import flowchart from '../Team1-flowchart.png';
 
 const companies = [
   'Apple', "McDonald's", 'Starbucks', 'Instagram', 'UPS',
@@ -32,6 +33,7 @@ export default function EmailGenerator() {
   const [generationMessage, setGenerationMessage] = useState('');
   const previewRef = useRef(null);
   const logoSheetRef = useRef(null);
+  const flowchartDialogRef = useRef(null);
   const template = templates.find((item) => item.id === templateId);
   const fields = drafts[templateId];
   const selectedCompany = selectedCompanies[templateId] ?? '';
@@ -261,6 +263,9 @@ export default function EmailGenerator() {
         </form>
 
         <section className="preview-section" aria-labelledby="preview-title">
+          <button className="preview-help" type="button" onClick={() => flowchartDialogRef.current.showModal()}>
+            Need help? Open the flowchart
+          </button>
           <div className="section-heading">
             <span className="step-number">02</span>
             <div>
@@ -268,6 +273,30 @@ export default function EmailGenerator() {
               <p>Spot the warning signs in your message.</p>
             </div>
           </div>
+          <dialog
+            className="flowchart-dialog"
+            ref={flowchartDialogRef}
+            aria-labelledby="flowchart-title"
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                event.preventDefault();
+                flowchartDialogRef.current.close();
+              }
+            }}
+          >
+            <div className="flowchart-header">
+              <div>
+                <h2 id="flowchart-title">Email builder flowchart</h2>
+                <p>Scroll down to explore the flowchart.</p>
+              </div>
+              <form method="dialog">
+                <button className="flowchart-close" type="submit">Close</button>
+              </form>
+            </div>
+            <div className="flowchart-scroll" tabIndex={0} role="region" aria-label="Scrollable email builder flowchart">
+              <img src={flowchart} alt="Flowchart showing how to build, preview, and open a training email draft." />
+            </div>
+          </dialog>
 
           {email ? (
             <>

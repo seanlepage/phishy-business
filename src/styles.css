@@ -200,6 +200,83 @@ button:focus-visible {
   line-height: 1.5;
 }
 
+.preview-help {
+  display: block;
+  margin: 0 0 16px auto;
+  padding: 6px 10px;
+  border: 1px solid #a9c7c1;
+  border-radius: 6px;
+  background: transparent;
+  color: #076666;
+  font: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.preview-help:hover { background: #e2efea; }
+
+.flowchart-dialog {
+  width: 90vw;
+  max-width: 1200px;
+  height: 90vh;
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid #b7cfca;
+  border-radius: 8px;
+  background: #fffefa;
+  color: #174e50;
+}
+
+.flowchart-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.flowchart-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+
+.flowchart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 20px;
+}
+
+.flowchart-header h2 { margin: 0; font-size: 18px; }
+.flowchart-header p { margin: 4px 0 0; color: #597474; font-size: 12px; }
+
+.flowchart-close {
+  padding: 6px 10px;
+  border: 1px solid #a9c7c1;
+  border-radius: 6px;
+  background: transparent;
+  color: #076666;
+  font: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.flowchart-close:hover { background: #e2efea; }
+
+.flowchart-scroll {
+  min-height: 0;
+  overflow: auto;
+  border-top: 1px solid #d5e0d9;
+}
+
+.flowchart-scroll:focus-visible {
+  outline: 3px solid #076666;
+  outline-offset: -3px;
+}
+
+.flowchart-scroll img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .primary-button,
 .secondary-button {
   min-height: 48px;
