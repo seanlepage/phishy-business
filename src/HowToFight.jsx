@@ -82,6 +82,13 @@ function ClickableMedia({ item, onSelect, extraClass = '' }) {
 }
 
 export default function HowToFight() {
+  const [openedMedia, setOpenedMedia] = useState([]);
+  const [blastingMedia, setBlastingMedia] = useState(null);
+  const expandedAnchorsRef = useRef({});
+  const blastTimersRef = useRef([]);
+
+  const isDnsDiagramOpened = openedMedia.some((entry) => entry.id === FIGHT_MEDIA.dnsDmarc.id);
+
   const {
     showBubblesIntro,
     hasSlightlyScrolled,
@@ -94,12 +101,7 @@ export default function HowToFight() {
     showEmployeeFromBlast,
     orgSectionRef,
     employeeSectionRef,
-  } = useFishBattle();
-
-  const [openedMedia, setOpenedMedia] = useState([]);
-  const [blastingMedia, setBlastingMedia] = useState(null);
-  const expandedAnchorsRef = useRef({});
-  const blastTimersRef = useRef([]);
+  } = useFishBattle({ isDnsDiagramOpened });
 
   useEffect(() => () => {
     blastTimersRef.current.forEach((timerId) => window.clearTimeout(timerId));
