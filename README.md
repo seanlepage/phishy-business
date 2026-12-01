@@ -16,8 +16,8 @@ The home page introduces phishing awareness and links to the email builder,
 the protection guide, and the About Phishing section. Existing page links can
 also be opened directly.
 
-The opening fishing animation can be skipped with **Skip intro** or Escape. It is
-automatically omitted when the device requests reduced motion.
+The normal opening fishing animation can be skipped with **Skip intro** or Escape.
+It is automatically omitted when the device requests reduced motion.
 
 ### Email Generator
 
@@ -26,6 +26,11 @@ or course request. Fill in the scenario details and select **Generate email** to
 a formatted training message. Drafts are retained when switching templates; generate
 again after editing to update the preview. You can copy the preview as rich text in
 supported browsers; otherwise, use the plain-text copy or select the preview manually.
+Each template links its requested action to the Phishy Business training site. Plain-text
+copies and drafts include the destination URL separately because they cannot retain
+hyperlinked text. The link's `from=email` marker shows a training-specific opening
+message; it does not identify visitors or record clicks. Visitors who prefer reduced
+motion see the message without animation and can dismiss it with **Continue to the site**.
 Use generated messages only in classroom simulations with participants' permission.
 Select **Need help? Open the flowchart** above the preview to view and scroll through
 the email builder flowchart. Close it with **Close** or Escape.

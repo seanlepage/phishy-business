@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import templates from './emailTemplates.jsx';
+import templates, { trainingUrl } from './emailTemplates.jsx';
 import FishingGame from './FishingGame.jsx';
 import brandLogos from '../assets/brand-logos.avif';
 import flowchart from '../Team1-flowchart.png';
@@ -127,11 +127,12 @@ export default function EmailGenerator() {
       return;
     }
 
+    const plainBody = `${body}\n\nTraining link: ${trainingUrl}`;
     const subject = email.template.subject(email.fields);
     const recipient = recipientAddress.trim();
     if (emailService === 'default') {
       const address = encodeURIComponent(recipient).replace('%40', '@');
-      const url = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const url = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
       window.location.href = url;
       return;
     }
@@ -147,7 +148,7 @@ export default function EmailGenerator() {
       url.searchParams.set('subject', subject);
     }
     url.searchParams.set('to', recipient);
-    url.searchParams.set('body', body);
+    url.searchParams.set('body', plainBody);
 
     const draftWindow = window.open('', '_blank');
     if (!draftWindow) {
@@ -168,14 +169,14 @@ export default function EmailGenerator() {
         await navigator.clipboard.write([
           new ClipboardItem({
             'text/html': new Blob([preview.innerHTML], { type: 'text/html' }),
-            'text/plain': new Blob([preview.innerText], { type: 'text/plain' }),
+            'text/plain': new Blob([`${preview.innerText}\n\nTraining link: ${trainingUrl}`], { type: 'text/plain' }),
           }),
         ]);
         setCopyMessage(email.logo
           ? 'Formatted email copied. If the logo does not paste, download it and insert it manually.'
           : 'Formatted email copied to your clipboard.');
       } else if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(preview.innerText);
+        await navigator.clipboard.writeText(`${preview.innerText}\n\nTraining link: ${trainingUrl}`);
         setCopyMessage('Copied as plain text; rich-text copying is not supported in this browser.');
       } else {
         setCopyMessage('Clipboard access is unavailable. Select the preview text to copy it.');

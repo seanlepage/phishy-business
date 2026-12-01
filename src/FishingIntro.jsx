@@ -1,11 +1,40 @@
 import { useEffect } from 'react';
 import './fishing-intro.css';
 
-export default function FishingIntro({ onFinish }) {
+export default function FishingIntro({ emailArrival, reducedMotion, onFinish }) {
   useEffect(() => {
-    const timer = window.setTimeout(onFinish, 4200);
+    if (emailArrival && reducedMotion) return undefined;
+    const timer = window.setTimeout(onFinish, emailArrival ? 7000 : 4200);
     return () => window.clearTimeout(timer);
-  }, [onFinish]);
+  }, [emailArrival, reducedMotion, onFinish]);
+
+  if (emailArrival) {
+    return (
+      <div
+        className="fishing-intro email-arrival"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="email-arrival-title"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') onFinish();
+        }}
+      >
+        <div className="email-arrival-content">
+          <svg className="email-arrival-envelope" viewBox="0 0 160 140" aria-hidden="true">
+            <path d="M80 0 V32 Q80 49 67 49 Q55 49 55 38" fill="none" stroke="#f8f2d9" strokeWidth="5" strokeLinecap="round" />
+            <rect x="25" y="52" width="110" height="75" rx="8" fill="#fff9e9" stroke="#dfb979" strokeWidth="4" />
+            <path d="M28 58 L80 95 L132 58 M28 122 L63 91 M132 122 L97 91" fill="none" stroke="#dfb979" strokeWidth="4" strokeLinejoin="round" />
+          </svg>
+          <p className="email-arrival-label">Phishing awareness</p>
+          <h1 id="email-arrival-title">You clicked a simulated phishing link</h1>
+          <p>This was a training exercise. Always check unexpected requests before clicking links.</p>
+          <button className="email-arrival-continue" type="button" onClick={onFinish} autoFocus>
+            Continue to the site
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
