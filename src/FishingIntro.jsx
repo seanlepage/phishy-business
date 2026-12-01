@@ -55,7 +55,7 @@ export default function FishingIntro({ emailArrival, reducedMotion, onFinish }) 
       </div>
 
       <div className="intro-heading">
-        <span>Welcome to Phishy Buisness</span>
+        <span>Welcome to Phishy Business</span>
         <p>Fishing for emails<span className="intro-dots">...</span></p>
       </div>
 

@@ -241,8 +241,7 @@ export default function AboutPhishing() {
               ))}
             </ul>
             <p className="about-aside">
-              Haste is the attack. If a message needs an answer in the next ten minutes, it can usually wait for a
-              phone call to a number you looked up yourself.
+              Haste is the attack. If a message needs an answer in the next ten minutes, it can usually wait.
             </p>
           </div>
         </section>
