@@ -204,6 +204,7 @@ export default function useFishBattle() {
   return {
     showBubblesIntro,
     hasSlightlyScrolled,
+    scrollProgress,
     isBothFighting: isFightZone && fish1Phase === 'alive' && fish2Phase === 'alive',
     isFish2Fleeing,
     fish1: {

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 165">
+  <defs>
+    <linearGradient id="body" x1="12%" y1="10%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#d92b1a" />
+      <stop offset="45%" stop-color="#9e110b" />
+      <stop offset="100%" stop-color="#3d0404" />
+    </linearGradient>
+    <linearGradient id="fin" x1="0%" y1="15%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#ff4d2e" stop-opacity="0.92" />
+      <stop offset="50%" stop-color="#c41912" />
+      <stop offset="100%" stop-color="#690808" />
+    </linearGradient>
+    <radialGradient id="tail" cx="65%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#850c08" />
+      <stop offset="72%" stop-color="#d92718" />
+      <stop offset="100%" stop-color="#ff6b4a" />
+    </radialGradient>
+  </defs>
+  <path d="M80,82 C62,48 36,24 14,34 C4,40 12,56 8,68 C2,82 6,96 12,108 C6,122 18,136 34,132 C54,126 68,108 80,89 Z" fill="url(#tail)" />
+  <path d="M90,66 C86,36 106,12 134,14 C150,16 156,36 146,59 C128,59 108,61 90,66 Z" fill="url(#fin)" />
+  <path d="M84,93 C84,126 102,150 132,150 C152,150 164,130 154,101 C132,105 106,104 84,93 Z" fill="url(#fin)" />
+  <path d="M158,100 C152,118 144,132 136,138 C148,136 162,124 170,98 Z" fill="url(#fin)" />
+  <path d="M74,82 C92,62 126,55 158,60 C177,63 194,71 204,80 C197,89 182,97 162,101 C132,107 98,104 74,90 Z" fill="url(#body)" />
+  <path d="M166,64 C156,74 156,90 166,99" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="3" stroke-linecap="round" />
+  <circle cx="182" cy="76" r="7.5" fill="#0d0d0d" />
+  <circle cx="182" cy="76" r="5.8" fill="#d9822b" />
+  <circle cx="183" cy="76" r="3.6" fill="#080808" />
+  <circle cx="184.5" cy="74" r="1.8" fill="#ffffff" />
+</svg>

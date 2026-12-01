@@ -1,8 +1,123 @@
-/* How to Fight page — keeps original #d9d9d9 background */
-.fight-page {
+/* Keep the site header above the fixed water layer */
+body:has(.fight-page) .top-bar {
   position: relative;
+  z-index: 5;
+}
+
+/* How to Fight page — scroll-linked water background matching About Phishing */
+.fight-page {
+  --depth: 0;
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
   overflow-x: clip;
-  background: transparent;
+  background: #031a26;
+}
+
+.fight-depth {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fight-depth-water {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      #b8e8ec 0%,
+      #8ad7de 14%,
+      #56bfcf 30%,
+      #2f9cb4 47%,
+      #1c7796 63%,
+      #10546f 78%,
+      #083347 90%,
+      #041f2e 100%
+    );
+}
+
+.fight-depth-abyss {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      #062c3f 0%,
+      #04202f 28%,
+      #02131f 55%,
+      #010a12 78%,
+      #000509 100%
+    );
+  opacity: var(--depth);
+}
+
+.fight-depth-rays {
+  position: absolute;
+  inset: -8% -10% auto;
+  height: 115vh;
+  opacity: clamp(0, calc(1 - var(--depth) * 4.6), 1);
+  mix-blend-mode: screen;
+}
+
+.fight-depth-rays span {
+  position: absolute;
+  top: -10%;
+  width: 13vw;
+  height: 120%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  filter: blur(5px);
+  transform-origin: top center;
+  animation: fightRaySway 11s ease-in-out infinite alternate;
+}
+
+.fight-depth-rays span:nth-child(1) { left: 4%; width: 10vw; --ray-angle: -9deg; animation-delay: -2s; }
+.fight-depth-rays span:nth-child(2) { left: 24%; --ray-angle: 7deg; animation-delay: -5s; }
+.fight-depth-rays span:nth-child(3) { left: 46%; width: 16vw; --ray-angle: -4deg; animation-delay: -8s; }
+.fight-depth-rays span:nth-child(4) { left: 66%; width: 9vw; --ray-angle: 11deg; animation-delay: -3s; }
+.fight-depth-rays span:nth-child(5) { left: 84%; --ray-angle: -7deg; animation-delay: -6.5s; }
+
+@keyframes fightRaySway {
+  0% { transform: rotate(var(--ray-angle)) scaleX(1); opacity: 0.55; }
+  50% { opacity: 0.9; }
+  100% { transform: rotate(calc(var(--ray-angle) * -0.6)) scaleX(1.25); opacity: 0.6; }
+}
+
+.fight-depth-surface {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 45vh;
+  background:
+    radial-gradient(120% 65% at 50% -18%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+  opacity: clamp(0, calc(1 - var(--depth) * 7), 1);
+}
+
+.fight-depth-snow {
+  position: absolute;
+  inset: 0;
+  opacity: clamp(0.18, calc(0.22 + var(--depth) * 0.85), 1);
+}
+
+.fight-marine-snow {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: rgba(224, 247, 242, 0.8);
+  box-shadow: 0 0 7px rgba(214, 255, 250, 0.55);
+  animation-name: fightSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fightSnowFall {
+  0% { transform: translate3d(0, -12vh, 0); opacity: 0; }
+  12% { opacity: 0.9; }
+  85% { opacity: 0.45; }
+  100% { transform: translate3d(var(--drift, 12px), 112vh, 0); opacity: 0; }
 }
 
 /* Subtle drowning sink feel + bubbles only (no box or text) */
@@ -560,10 +675,14 @@
   100% { opacity: 0; transform: translate(-50%, -50%) scale(4.2); }
 }
 
-.fight-card {
-  min-height: auto;
-  border-radius: 8px;
-  line-height: 1.65;
+.content-panel.fight-card {
+  width: min(100%, 860px);
+  min-height: 0;
+  height: auto;
+  padding: clamp(18px, 2.2vw, 28px);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.55;
   pointer-events: auto;
 }
 
@@ -598,43 +717,152 @@
 }
 
 .fight-card h2 {
-  margin: 0 0 12px;
-  font-size: clamp(22px, 2.4vw, 30px);
+  margin: 0 0 10px;
+  font-size: clamp(19px, 2vw, 24px);
 }
 
 .fight-card p {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
 }
 
 .fight-card ul {
   margin: 0;
-  padding-left: 22px;
+  padding-left: 20px;
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .fight-card li ul {
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .fight-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
-  gap: 28px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(200px, 0.95fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.fight-media-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  gap: 10px;
   align-items: start;
 }
 
-.placeholder-image {
-  min-height: 220px;
+.fight-media-figure {
+  margin: 0;
   display: grid;
-  place-items: center;
-  padding: 20px;
-  border: 2px dashed #21a0a0;
+  gap: 6px;
+}
+
+.fight-media-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
   border-radius: 8px;
-  background: #ebe3d5;
-  color: #076666;
-  font-size: 14px;
+  background: transparent;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fight-media-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(7, 52, 52, 0.24);
+}
+
+.fight-media-img {
+  display: block;
+  width: 100%;
+  max-height: 185px;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #c7dad5;
+  background: #ffffff;
+  object-fit: contain;
+  box-shadow: 0 4px 12px rgba(7, 52, 52, 0.12);
+}
+
+.fight-media-infographic {
+  max-height: 215px;
+  object-fit: contain;
+}
+
+.fight-media-hint {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(7, 52, 52, 0.84);
+  color: var(--cream);
+  font-size: 10.5px;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.fight-media-btn:hover .fight-media-hint {
+  opacity: 1;
+  background: #076666;
+}
+
+.fight-media-figure figcaption {
+  color: #4f6b6b;
+  font-size: 11.5px;
   text-align: center;
+}
+
+/* Foreground fishy death blast when clicking an image to expand it */
+.media-death-blast-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+}
+
+.media-blast-actor {
+  left: 50%;
+  top: 50%;
+}
+
+/* Expanded big-format image cards kept open on the page */
+.fight-expanded-list {
+  display: grid;
+  gap: 28px;
+}
+
+.content-panel.fight-card.fight-expanded-card {
+  width: min(100%, 920px);
+  min-height: 0;
+  height: auto;
+}
+
+.fight-expanded-header {
+  margin-bottom: 14px;
+}
+
+.fight-expanded-desc {
+  margin: 0;
+  color: #2f5c5e;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.fight-expanded-img {
+  display: block;
+  width: 100%;
+  max-height: 76vh;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #c7dad5;
+  background: #ffffff;
+  object-fit: contain;
+  box-shadow: 0 6px 20px rgba(7, 52, 52, 0.16);
 }
 
 @media (prefers-reduced-motion: reduce) {
