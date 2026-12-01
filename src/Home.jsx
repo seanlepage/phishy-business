@@ -6,10 +6,10 @@ export default function Home() {
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero-inner">
           <div className="home-hero-copy">
-            <p className="home-eyebrow">Welcome to Phishy Buisness</p>
+            <p className="home-eyebrow">Welcome to Phishy Business</p>
             <h1 id="home-title">Don&apos;t take the bait.</h1>
             <p className="home-intro">
-              Phishy Buisness helps you spot the tricks behind suspicious emails and learn how to stay safer online.
+              Spot the tricks behind suspicious emails, and learn how to stay safer online.
             </p>
             <div className="home-actions">
               <a className="home-button home-button-primary" href="#how-to-fight">Learn how to fight phishing <span aria-hidden="true">→</span></a>
