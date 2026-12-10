@@ -1,4 +1,4 @@
-import fishesVsImage from '../image_2026-11-24_131126701.png';
+import fishesVsImage from '../../../image_2026-11-24_131126701.png';
 import BlastRevealSection from './howToFight/BlastRevealSection.jsx';
 import DrowningBubbles from './howToFight/DrowningBubbles.jsx';
 import FishFighter from './howToFight/FishFighter.jsx';

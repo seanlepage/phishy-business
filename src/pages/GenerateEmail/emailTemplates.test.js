@@ -7,7 +7,7 @@ import { createServer } from 'vite';
 test('every template links its requested action to the training site', async () => {
   const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
   try {
-    const { default: templates } = await server.ssrLoadModule('/src/emailTemplates.jsx');
+    const { default: templates } = await server.ssrLoadModule('/src/pages/GenerateEmail/emailTemplates.jsx');
     for (const template of templates) {
       const fields = Object.fromEntries(template.fields.map(({ name, value }) => [name, value]));
       const html = renderToStaticMarkup(createElement(() => template.body(fields)));

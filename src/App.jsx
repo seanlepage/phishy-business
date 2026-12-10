@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import AboutPhishing from './AboutPhishing.jsx';
-import EmailGenerator from './EmailGenerator.jsx';
-import HowToFight from './HowToFight.jsx';
-import FishingIntro from './FishingIntro.jsx';
-import Home from './Home.jsx';
+import AboutPhishing from './pages/AboutPhishing/AboutPhishing.jsx';
+import EmailGenerator from './pages/GenerateEmail/EmailGenerator.jsx';
+import HowToFight from './pages/HowToFight/HowToFight.jsx';
+import FishingIntro from './components/FishingIntro.jsx';
+import Home from './pages/Home/Home.jsx';
 
 const mainClasses = {
   home: 'home-main',
