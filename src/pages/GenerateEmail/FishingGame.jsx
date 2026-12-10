@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import BettaFishSvg from './howToFight/BettaFishSvg.jsx';
+import BettaFishSvg from '../HowToFight/BettaFishSvg.jsx';
 import { lureHitsDebris } from './fishingGameCollision.js';
 import { chooseFish } from './fishingGameFish.js';
 import { readHighScore, saveHighScore } from './fishingGameScores.js';

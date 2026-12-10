@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import templates, { trainingUrl } from './emailTemplates.jsx';
 import FishingGame from './FishingGame.jsx';
-import brandLogos from '../assets/brand-logos.avif';
-import flowchart from '../Team1-flowchart.png';
+import brandLogos from '../../../assets/brand-logos.avif';
+import flowchart from '../../../assets/Team1-flowchart.svg';
 
 const companies = [
   'Apple', "McDonald's", 'Starbucks', 'Instagram', 'UPS',

@@ -1,4 +1,4 @@
-import { MARINE_SNOW } from '../aboutPhishingContent.js';
+import { MARINE_SNOW } from '../AboutPhishing/aboutPhishingContent.js';
 
 export default function WaterBackground() {
   return (

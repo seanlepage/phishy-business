@@ -1,21 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
-import dnsDmarcDiagram from '../assets/dns-dmarc-diagram.png';
-import phishingInfographic from '../assets/Phishing-Infographi_respose .png';
-import smsSusImage from '../assets/sms-sus.jpg';
-import susEmailImage from '../assets/sus_email.png';
-import fishesVsImage from '../image_2026-11-24_131126701.png';
-import BlastRevealSection from './howToFight/BlastRevealSection.jsx';
-import DrowningBubbles from './howToFight/DrowningBubbles.jsx';
-import ExpandableMediaBlast from './howToFight/ExpandableMediaBlast.jsx';
-import FishFighter from './howToFight/FishFighter.jsx';
-import WaterBackground from './howToFight/WaterBackground.jsx';
+import dnsDmarcDiagram from '../../../assets/dns-dmarc-diagram.png';
+import phishingInfographic from '../../../assets/Phishing-Infographi_respose .png';
+import smsSusImage from '../../../assets/sms-sus.jpg';
+import susEmailImage from '../../../assets/sus_email.png';
+import fishesVsImage from '../../../assets/fishing-fighters.png';
+import BlastRevealSection from './BlastRevealSection.jsx';
+import DrowningBubbles from './DrowningBubbles.jsx';
+import ExpandableMediaBlast from './ExpandableMediaBlast.jsx';
+import FishFighter from './FishFighter.jsx';
+import WaterBackground from './WaterBackground.jsx';
 import {
   employeeProtections,
   orgProtections,
   trainingProtections,
-} from './howToFight/howToFightContent.js';
-import useFishBattle from './howToFight/useFishBattle.js';
-import './howToFight/howToFight.css';
+} from './howToFightContent.js';
+import useFishBattle from './useFishBattle.js';
+import './howToFight.css';
 
 const FIGHT_MEDIA = {
   dnsDmarc: {

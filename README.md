@@ -1,5 +1,10 @@
 # Phishy Business
+
 A security class project about phishing emails: how to spot them, how to protect yourself from them, and a website that builds practice phishing emails.
+
+## Link
+
+[Phishy Business Website](https://seanlepage.github.io/phishy-business/)
 
 ## Run Locally
 
@@ -69,6 +74,7 @@ The workflow builds the site with the repository's Pages path, while local
 builds continue to use the root path.
 
 ## Resources
+
 - [Email security best practices (ITSM.60.002)](https://www.cyber.gc.ca/en/guidance/email-security-best-practices-itsm60002)
 - [Don't take the bait: Recognize and avoid phishing attacks - ITSAP.00.101](https://www.cyber.gc.ca/en/guidance/dont-take-bait-recognize-and-avoid-phishing-attacks)
 - [Spotting malicious email messages (ITSAP.00.100)](https://www.cyber.gc.ca/en/guidance/spotting-malicious-email-messages-itsap00100)
