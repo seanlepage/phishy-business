@@ -1,5 +1,6 @@
-# Phishy Buisness
-A security class project about Phishing emails. including how to make them, how to protect yourself from them and a website to create phishing emails.
+# Phishy Business
+    
+A security class project about Phishing emails, including how to make them, how to protect yourself from them, and a website to create phishing emails.
 
 ## Run Locally
 
@@ -68,7 +69,8 @@ pushed to `main`; it can also be started manually from the **Actions** tab.
 The workflow builds the site with the repository's Pages path, while local
 builds continue to use the root path.
 
-## Recources
+## Resources
+
 - [Email security best practices (ITSM.60.002)](https://www.cyber.gc.ca/en/guidance/email-security-best-practices-itsm60002)
 - [Don't take the bait: Recognize and avoid phishing attacks - ITSAP.00.101](https://www.cyber.gc.ca/en/guidance/dont-take-bait-recognize-and-avoid-phishing-attacks)
 - [Spotting malicious email messages (ITSAP.00.100)](https://www.cyber.gc.ca/en/guidance/spotting-malicious-email-messages-itsap00100)

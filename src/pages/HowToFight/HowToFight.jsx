@@ -1,14 +1,14 @@
-import fishesVsImage from '../../../image_2026-11-24_131126701.png';
-import BlastRevealSection from './howToFight/BlastRevealSection.jsx';
-import DrowningBubbles from './howToFight/DrowningBubbles.jsx';
-import FishFighter from './howToFight/FishFighter.jsx';
+import fishesVsImage from '../../../assets/fishing-fighters.png';
+import BlastRevealSection from './BlastRevealSection.jsx';
+import DrowningBubbles from './DrowningBubbles.jsx';
+import FishFighter from './FishFighter.jsx';
 import {
   employeeProtections,
   orgProtections,
   verificationExamples,
-} from './howToFight/howToFightContent.js';
-import useFishBattle from './howToFight/useFishBattle.js';
-import './howToFight/howToFight.css';
+} from './howToFightContent.js';
+import useFishBattle from './useFishBattle.js';
+import './howToFight.css';
 
 function PlaceholderImage({ label }) {
   return (
