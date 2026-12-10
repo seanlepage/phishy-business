@@ -96,7 +96,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = `${currentPage.title} | Phishy Buisness`;
+    document.title = `${currentPage.title} | Phishy Business`;
   }, [currentPage]);
 
   return (

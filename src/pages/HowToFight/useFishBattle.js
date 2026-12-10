@@ -11,10 +11,13 @@ function followCameraTo(ref) {
   });
 }
 
-export default function useFishBattle() {
+const BLUE_FISH_AUTO_DIE_DELAY_MS = 20000;
+
+export default function useFishBattle({ isDnsDiagramOpened = false } = {}) {
   const [showBubblesIntro, setShowBubblesIntro] = useState(true);
   const [scrollY, setScrollY] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [canFish2AutoDie, setCanFish2AutoDie] = useState(false);
 
   const [fish1Hits, setFish1Hits] = useState(0);
   const [fish1HitFlash, setFish1HitFlash] = useState(false);
@@ -36,7 +39,16 @@ export default function useFishBattle() {
 
   const hasSlightlyScrolled = scrollY > 30;
   const isFightZone = scrollProgress >= 0.28;
-  const isFish2Fleeing = fish1Phase !== 'alive' && scrollProgress >= 0.42 && fish2Phase === 'alive';
+  const isFish2Fleeing = fish1Phase !== 'alive' && fish2Phase === 'alive';
+
+  // Wait 20 seconds after the DNS, DMARC, DKIM & SPF picture is opened before the blue fish can auto-die
+  useEffect(() => {
+    if (!isDnsDiagramOpened) return undefined;
+    const timer = window.setTimeout(() => {
+      setCanFish2AutoDie(true);
+    }, BLUE_FISH_AUTO_DIE_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [isDnsDiagramOpened]);
 
   // Entry drowning bubbles only
   useEffect(() => {
@@ -168,7 +180,7 @@ export default function useFishBattle() {
     };
   }, [fish2Phase]);
 
-  // Auto-fight: while fighting, both fishes lose HP on their own and eventually die & drop text
+  // Auto-fight: while fighting, both fishes lose HP on their own; blue fish keeps swimming until 20s after DNS diagram opens
   useEffect(() => {
     if (!hasSlightlyScrolled) return undefined;
 
@@ -177,7 +189,11 @@ export default function useFishBattle() {
       const fightInterval = window.setInterval(() => {
         tick += 1;
         if (tick % 3 === 0) {
-          damageFish2(1);
+          // Keep blue fish alive with at least 1 HP during auto-fight until the 20s post-DNS timer expires
+          setFish2Hits((prev) => Math.min(prev + 1, SECOND_FISH_MAX_HP - 1));
+          setFish2PopupKey((prev) => prev + 1);
+          setFish2HitFlash(true);
+          window.setTimeout(() => setFish2HitFlash(false), 300);
         } else {
           damageFish1(1);
         }
@@ -185,13 +201,13 @@ export default function useFishBattle() {
       return () => window.clearInterval(fightInterval);
     }
 
-    if (isFish2Fleeing) {
-      const fleeInterval = window.setInterval(() => damageFish2(1), 1750);
+    if (isFish2Fleeing && canFish2AutoDie) {
+      const fleeInterval = window.setInterval(() => damageFish2(1), 1400);
       return () => window.clearInterval(fleeInterval);
     }
 
     return undefined;
-  }, [hasSlightlyScrolled, isFightZone, isFish2Fleeing, fish1Phase, fish2Phase]);
+  }, [hasSlightlyScrolled, isFightZone, isFish2Fleeing, canFish2AutoDie, fish1Phase, fish2Phase]);
 
   function handleFish1Click() {
     if (fish1Phase === 'alive') damageFish1(1);
@@ -204,6 +220,7 @@ export default function useFishBattle() {
   return {
     showBubblesIntro,
     hasSlightlyScrolled,
+    scrollProgress,
     isBothFighting: isFightZone && fish1Phase === 'alive' && fish2Phase === 'alive',
     isFish2Fleeing,
     fish1: {

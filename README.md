@@ -1,6 +1,6 @@
 # Phishy Business
 
-A security class project about Phishing emails, including how to make them, how to protect yourself from them, and a website to create phishing emails.
+A security class project about phishing emails: how to spot them, how to protect yourself from them, and a website that builds practice phishing emails.
 
 ## Link
 

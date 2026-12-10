@@ -2,30 +2,23 @@ export const FIRST_FISH_MAX_HP = 5;
 export const SECOND_FISH_MAX_HP = 4;
 
 export const orgProtections = [
-  'using trusted anti-phishing technology, such as the Canadian Internet Registration Authority (CIRA) Canadian Shield DNS resolver',
-  'using anti-phishing software that aligns with the Domain-based Message Authentication, Reporting, and Conformance (DMARC) policy',
-  'backing up information so that you have another copy',
-  'applying software updates and patches',
-  'blocking IP addresses, domain names and file types that are known to be malicious',
-  'favouring in-person interactions, using cash and meeting in the office whenever possible; threat actors will try to find ways to avoid in-person interactions',
-  'establishing protocols and procedures for your employees to verify and report suspicious communications internally',
-  'using multi-factor authentication (MFA) on all systems, especially on shared corporate media accounts',
-  'updating your organization’s incident response plan to include steps to take in response to a successful phishing attack',
+  'Use anti-phishing DNS resolvers (e.g., CIRA Canadian Shield) and DMARC/DKIM/SPF email authentication.',
+  'Enforce multi-factor authentication (MFA) on all accounts and keep systems patched and backed up.',
+  'Block known malicious domains, IPs, and file types, and maintain an updated incident response plan.',
+  'Set clear internal procedures for employees to verify and report suspicious messages.',
 ];
 
 export const employeeProtections = [
-  'remaining calm; phishing depends on creating a sense of urgency',
-  'avoiding sending sensitive information by email or text',
-  'reducing the amount of personal information they post online',
-  'enabling a spam blocker in their mobile device application settings',
-  'avoiding using any form of simplified contact response, such as clicking on hyperlinks, loading QR codes or replying to suspicious texts',
-  'filtering spam emails (unsolicited junk emails sent in bulk)',
+  'Stay calm and watch for fake urgency — never send sensitive information by email or text.',
+  'Avoid clicking suspicious links, scanning unknown QR codes, or replying to unexpected texts.',
+  'Verify requests through a separate trusted channel (call your bank directly or use the official website).',
+  'Enable spam filters and avoid SMS or flash-call MFA when stronger options are available.',
 ];
 
-export const verificationExamples = [
-  'if they receive a call from their bank, hanging up and visiting or calling their local branch',
-  'if they receive an email from their Internet service provider, contacting the service provider through their web form',
-  'if they receive a text from a company or provider on their phone, responding by email from their computer',
+export const trainingProtections = [
+  'Train employees regularly on privacy and social engineering signs to prevent leaks and infections.',
+  'Run internal phishing simulations so staff can practice spotting and reporting attacks safely.',
+  'Work with telecom providers to block smishing and vishing attempts before they reach users.',
 ];
 
 export const DROWNING_BUBBLES = [
